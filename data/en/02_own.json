@@ -1,0 +1,392 @@
+{
+ "g58": {
+  "question": "Who appoints the ministers of the federal government in Germany?",
+  "answers": [
+   "the President of the Federal Constitutional Court",
+   "the Federal President",
+   "the President of the Bundesrat",
+   "the President of the Bundestag"
+  ],
+  "source": "own translation"
+ },
+ "g65": {
+  "question": "It is not one of the tasks of the German Bundestag …",
+  "answers": [
+   "to draft laws.",
+   "to scrutinise the federal government.",
+   "to elect the Federal Chancellor.",
+   "to form the federal cabinet."
+  ],
+  "source": "own translation"
+ },
+ "g68": {
+  "question": "Why does the state control the school system in Germany?",
+  "answers": [
+   "because there are only state schools in Germany",
+   "because all pupils must get a school-leaving qualification",
+   "because the federal states have different schools",
+   "because the Basic Law makes it the state's task"
+  ],
+  "source": "own translation"
+ },
+ "g70": {
+  "question": "Federal President Gustav Heinemann hands Helmut Schmidt his certificate of appointment as Federal Chancellor in 1974. Which of these is a task of the Federal President?",
+  "answers": [
+   "He/She runs the business of government.",
+   "He/She controls the governing party.",
+   "He/She chooses the ministers.",
+   "He/She proposes the chancellor for election."
+  ],
+  "source": "own translation"
+ },
+ "g82": {
+  "question": "Who leads the German federal cabinet?",
+  "answers": [
+   "the President of the Bundestag",
+   "the Federal President",
+   "the President of the Bundesrat",
+   "the Federal Chancellor"
+  ],
+  "source": "own translation"
+ },
+ "g87": {
+  "question": "Who is the head of state of the Federal Republic of Germany?",
+  "answers": [
+   "the Federal Chancellor",
+   "the Federal President",
+   "the President of the Bundesrat",
+   "the President of the Bundestag"
+  ],
+  "source": "own translation"
+ },
+ "g108": {
+  "question": "In a Bundestag election in Germany, anyone may vote who …",
+  "answers": [
+   "lives in the Federal Republic of Germany and wants to vote.",
+   "is a citizen of the Federal Republic of Germany and at least 18 years old.",
+   "has lived in the Federal Republic of Germany for at least 3 years.",
+   "is a citizen of the Federal Republic of Germany and at least 21 years old."
+  ],
+  "source": "own translation"
+ },
+ "g121": {
+  "question": "A party wants to get into the German Bundestag, but it needs a minimum share of the votes. This is called …",
+  "answers": [
+   "the 5% threshold.",
+   "the admission limit.",
+   "the base value.",
+   "the guideline."
+  ],
+  "source": "own translation"
+ },
+ "g125": {
+  "question": "In a democracy, one function of regular elections is …",
+  "answers": [
+   "to force citizens to cast their vote.",
+   "to make a change of government possible according to the will of the majority of voters.",
+   "to keep the existing laws of the country.",
+   "to give more power to the poor."
+  ],
+  "source": "own translation"
+ },
+ "g129": {
+  "question": "In Germany, the people elect …",
+  "answers": [
+   "the Federal Chancellor.",
+   "the Minister-President of a federal state.",
+   "the Bundestag.",
+   "the Federal President."
+  ],
+  "source": "own translation"
+ },
+ "g130": {
+  "question": "Which ballot paper would be valid in a Bundestag election? (Based on the Federal Electoral Regulations, BWO, Annex 26)",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "own translation"
+ },
+ "g132": {
+  "question": "Many people in Germany do voluntary work (ehrenamtlich) in their free time. What does that mean?",
+  "answers": [
+   "They work as soldiers.",
+   "They work voluntarily and unpaid in clubs and associations.",
+   "They work in the federal government.",
+   "They work in a hospital and earn money doing it."
+  ],
+  "source": "own translation"
+ },
+ "g134": {
+  "question": "The bus line you always take to work is going to be cut. What can you do to keep it?",
+  "answers": [
+   "I join a citizens' initiative to keep the bus line, or start one myself.",
+   "I join a sports club and train cycling.",
+   "I go to the tax office, because as a taxpayer I have a right to the bus line.",
+   "I write a letter to the municipal forestry office."
+  ],
+  "source": "own translation"
+ },
+ "g135": {
+  "question": "Whom do trade unions in Germany represent?",
+  "answers": [
+   "large companies",
+   "small companies",
+   "self-employed people",
+   "employees"
+  ],
+  "source": "own translation"
+ },
+ "g136": {
+  "question": "In Germany, you go to the labour court in the case of …",
+  "answers": [
+   "an incorrect service-charge statement.",
+   "unjustified dismissal by your boss.",
+   "problems with your neighbours.",
+   "difficulties after a traffic accident."
+  ],
+  "source": "own translation"
+ },
+ "g140": {
+  "question": "What does a lay judge (Schöffin/Schöffe) do in Germany? He/She …",
+  "answers": [
+   "decides on guilt and punishment together with the judges.",
+   "gives citizens legal advice.",
+   "issues official documents.",
+   "defends the accused."
+  ],
+  "source": "own translation"
+ },
+ "g141": {
+  "question": "Who advises people on legal questions in Germany and represents them in court?",
+  "answers": [
+   "a lawyer",
+   "a judge",
+   "a lay judge",
+   "a public prosecutor"
+  ],
+  "source": "own translation"
+ },
+ "g150": {
+  "question": "A lay judge (Gerichtsschöffin/Gerichtsschöffe) in Germany is …",
+  "answers": [
+   "the deputy of the head of the town.",
+   "a volunteer judge.",
+   "a member of a municipal council.",
+   "a person who has studied law."
+  ],
+  "source": "own translation"
+ },
+ "g219": {
+  "question": "The Federal Republic of Germany has had its present borders since …",
+  "answers": [
+   "1933",
+   "1949",
+   "1971",
+   "1990"
+  ],
+  "source": "own translation"
+ },
+ "g235": {
+  "question": "The then French President François Mitterrand and the then German Chancellor Helmut Kohl remember the dead of both world wars together in Verdun. Which goal of the European Union does this meeting show?",
+  "answers": [
+   "friendship between England and Germany",
+   "freedom to travel to all EU countries",
+   "peace and security in the EU countries",
+   "the same public holidays in all EU countries"
+  ],
+  "source": "own translation"
+ },
+ "g237": {
+  "question": "In 2007 the 50th anniversary of the \"Treaties of Rome\" was celebrated. What did the treaties establish?",
+  "answers": [
+   "Germany joining NATO",
+   "the founding of the European Economic Community (EEC)",
+   "Germany's obligation to pay reparations",
+   "the Oder-Neisse line as the eastern border"
+  ],
+  "source": "own translation"
+ },
+ "g255": {
+  "question": "If they have problems bringing up their children, parents in Germany can get help from the …",
+  "answers": [
+   "public order office.",
+   "school authority.",
+   "youth welfare office (Jugendamt).",
+   "public health office."
+  ],
+  "source": "own translation"
+ },
+ "g260": {
+  "question": "In Germany, a child at school has …",
+  "answers": [
+   "a right to unlimited free time.",
+   "free choice of all subjects.",
+   "a claim to school fees.",
+   "an obligation to attend."
+  ],
+  "source": "own translation"
+ },
+ "g264": {
+  "question": "At which festival do people in Germany wear colourful costumes and masks?",
+  "answers": [
+   "on Rose Monday (Rosenmontag, carnival)",
+   "on May Day",
+   "at the Oktoberfest",
+   "at Pentecost"
+  ],
+  "source": "own translation"
+ },
+ "g267": {
+  "question": "A young woman in Germany, 22 years old, lives with her boyfriend. Her parents don't approve because they don't like him. What can the parents do?",
+  "answers": [
+   "They must respect the decision of their adult daughter.",
+   "They have the right to bring their daughter back to the parents' home.",
+   "They can go to the police and report their daughter.",
+   "They look for another man for their daughter."
+  ],
+  "source": "own translation"
+ },
+ "g275": {
+  "question": "What do you need in Germany to get divorced?",
+  "answers": [
+   "the consent of your parents",
+   "a doctor's certificate",
+   "the consent of your children",
+   "the support of a lawyer"
+  ],
+  "source": "own translation"
+ },
+ "g276": {
+  "question": "What should you do if the person handling your case at a German public authority treats you badly?",
+  "answers": [
+   "I can't do anything.",
+   "I have to put up with this treatment.",
+   "I threaten the person.",
+   "I can complain to the head of the authority."
+  ],
+  "source": "own translation"
+ },
+ "g279": {
+  "question": "Most apartment buildings in Germany have \"house rules\" (Hausordnung). What do they contain? They list …",
+  "answers": [
+   "rules for using public transport.",
+   "all the tenants in the building.",
+   "rules that all residents have to follow.",
+   "the address of the nearest public order office."
+  ],
+  "source": "own translation"
+ },
+ "g286": {
+  "question": "Which body in a company helps employees with problems with their employer?",
+  "answers": [
+   "the works council (Betriebsrat)",
+   "the company auditor",
+   "the company group",
+   "the company management"
+  ],
+  "source": "own translation"
+ },
+ "g291": {
+  "question": "Why do you have to state in your German tax return whether you belong to a church? Because …",
+  "answers": [
+   "there is a church tax that is linked to income tax and wage tax.",
+   "it is important for statistics in Germany.",
+   "you have to pay more tax if you don't belong to a church.",
+   "the church is responsible for the tax return."
+  ],
+  "source": "own translation"
+ },
+ "g293": {
+  "question": "What is an Easter custom in Germany?",
+  "answers": [
+   "putting pumpkins in front of the door",
+   "decorating a Christmas tree",
+   "painting eggs",
+   "setting off fireworks"
+  ],
+  "source": "own translation"
+ },
+ "g297": {
+  "question": "From which country have most migrants come to Germany?",
+  "answers": [
+   "Italy",
+   "Poland",
+   "Morocco",
+   "Turkey"
+  ],
+  "source": "own translation"
+ },
+ "g298": {
+  "question": "In the GDR, migrants came mainly from …",
+  "answers": [
+   "Vietnam, Poland, Mozambique.",
+   "France, Romania, Somalia.",
+   "Chile, Hungary, Zimbabwe.",
+   "North Korea, Mexico, Egypt."
+  ],
+  "source": "own translation"
+ },
+ "g299": {
+  "question": "Foreign workers recruited by the Federal Republic of Germany in the 1950s and 1960s were called …",
+  "answers": [
+   "illegal workers.",
+   "guest workers (Gastarbeiter).",
+   "temporary agency workers.",
+   "shift workers."
+  ],
+  "source": "own translation"
+ },
+ "BE-9": {
+  "question": "What is the head of government of the city-state of Berlin called?",
+  "answers": [
+   "Minister-President",
+   "Lord Mayor (Oberbürgermeister)",
+   "President of the Senate",
+   "Governing Mayor (Regierende Bürgermeisterin/Regierender Bürgermeister)"
+  ],
+  "source": "own translation"
+ },
+ "BE-10": {
+  "question": "Which senator does Berlin NOT have?",
+  "answers": [
+   "Senator for Finance",
+   "Senator for the Interior",
+   "Senator for External Relations",
+   "Senator for Justice"
+  ],
+  "source": "own translation"
+ },
+ "HE-9": {
+  "question": "What is the head of government in Hesse (Hessen) called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "own translation"
+ },
+ "HE-10": {
+  "question": "Which minister does Hesse (Hessen) NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "own translation"
+ },
+ "SL-9": {
+  "question": "What is the head of government of Saarland called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "own translation"
+ }
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+*.sqlite3
+*.pickle
+*.pdf
+.env
+build/

@@ -1,0 +1,4422 @@
+{
+ "g1": {
+  "question": "In Germany, people are allowed to openly say something against the government because …",
+  "answers": [
+   "freedom of religion applies here.",
+   "people pay taxes.",
+   "people have the right to vote.",
+   "freedom of speech applies here."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g2": {
+  "question": "In Germany, parents can decide until their child's 14th year of life whether it participates in … at school.",
+  "answers": [
+   "history classes.",
+   "religious education classes.",
+   "politics classes.",
+   "language classes."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g3": {
+  "question": "Germany is a constitutional state (Rechtsstaat). What does this mean?",
+  "answers": [
+   "All residents and the state must abide by the laws.",
+   "The state does not have to abide by the laws.",
+   "Only Germans must obey the laws.",
+   "The courts make the laws."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g4": {
+  "question": "Which right is one of the fundamental rights in Germany?",
+  "answers": [
+   "Right to bear arms",
+   "Vigilantism",
+   "Freedom of expression",
+   "Self-help justice"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g5": {
+  "question": "Elections in Germany are free. What does this mean?",
+  "answers": [
+   "You are allowed to accept money if you vote for a specific candidate.",
+   "Only people who have never been in prison are allowed to vote.",
+   "Voters must not be influenced or forced to vote in a certain way, nor suffer any disadvantages as a result of their vote.",
+   "All eligible voters must vote."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g6": {
+  "question": "What is the name of the German constitution?",
+  "answers": [
+   "People's Law",
+   "Federal Law",
+   "German Law",
+   "Basic Law"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g7": {
+  "question": "Which right is among the fundamental rights guaranteed by the German constitution? The right to …",
+  "answers": [
+   "Freedom of faith and conscience",
+   "Entertainment",
+   "Work",
+   "Housing"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g8": {
+  "question": "What is NOT in the German Basic Law?",
+  "answers": [
+   "Human dignity is inviolable.",
+   "Everyone should have the same amount of money.",
+   "Every person is allowed to express their opinion.",
+   "All are equal before the law."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g9": {
+  "question": "Which fundamental right in Germany applies only to foreigners? The fundamental right to …",
+  "answers": [
+   "protection of the family",
+   "human dignity",
+   "asylum",
+   "freedom of opinion"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g10": {
+  "question": "What is compatible with the German Basic Law?",
+  "answers": [
+   "corporal punishment",
+   "torture",
+   "the death penalty",
+   "a fine"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g11": {
+  "question": "What is the constitution of the Federal Republic of Germany called?",
+  "answers": [
+   "Basic Law",
+   "Federal Constitution",
+   "Code of Law",
+   "Constitutional Treaty"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g12": {
+  "question": "A party in the German Bundestag wants to abolish press freedom. Is that possible?",
+  "answers": [
+   "Yes, if more than half of the members of the Bundestag are in favor.",
+   "Yes, but two-thirds of the members of the Bundestag must be in favor.",
+   "No, because press freedom is a fundamental right. It cannot be abolished.",
+   "No, because only the Bundesrat can abolish press freedom."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g13": {
+  "question": "In parliament, the term \"opposition\" refers to …",
+  "answers": [
+   "the governing parties.",
+   "the parliamentary group with the most members.",
+   "all parties that cleared the 5% threshold in the last election.",
+   "all members of parliament who do not belong to the governing party/parties."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g14": {
+  "question": "Freedom of speech in Germany means that I …",
+  "answers": [
+   "am allowed to insult passersby on the street.",
+   "can express my opinion on the internet.",
+   "am allowed to publicly display Nazi, Hamas, or Islamic State symbols.",
+   "may only express my opinion as long as I do not contradict the government."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g15": {
+  "question": "What does the German Basic Law prohibit?",
+  "answers": [
+   "Military service",
+   "Forced labor",
+   "Free choice of profession",
+   "Working abroad"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g16": {
+  "question": "When is freedom of speech restricted in Germany?",
+  "answers": [
+   "when making false public statements about individuals",
+   "when expressing opinions about the federal government",
+   "when discussing religions",
+   "when criticizing the state"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g17": {
+  "question": "German laws prohibit …",
+  "answers": [
+   "Freedom of opinion for residents.",
+   "Petitions by citizens.",
+   "Freedom of assembly for residents.",
+   "Unequal treatment of citizens by the state."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g18": {
+  "question": "Which fundamental right is guaranteed in Article 1 of the Basic Law?",
+  "answers": [
+   "the inviolability of human dignity",
+   "the right to life",
+   "freedom of religion",
+   "freedom of expression"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g19": {
+  "question": "What is meant by the right of \"freedom of movement\" in Germany?",
+  "answers": [
+   "You are allowed to choose your place of residence yourself.",
+   "You can change your profession.",
+   "You are allowed to choose a different religion.",
+   "You are allowed to move around in public only lightly clothed."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g20": {
+  "question": "A political party in Germany pursues the goal of establishing a dictatorship. It is then …",
+  "answers": [
+   "tolerant.",
+   "oriented toward the rule of law.",
+   "law-abiding.",
+   "unconstitutional."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g21": {
+  "question": "Which is the coat of arms of the Federal Republic of Germany?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g22": {
+  "question": "What form of government does Germany have?",
+  "answers": [
+   "Monarchy",
+   "Dictatorship",
+   "Republic",
+   "Principality"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g23": {
+  "question": "In Germany, most employed people are …",
+  "answers": [
+   "employed in small family-owned businesses.",
+   "volunteering for a federal state.",
+   "self-employed with their own company.",
+   "employed by a company or government agency."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g24": {
+  "question": "How many federal states does the Federal Republic of Germany have?",
+  "answers": [
+   "14",
+   "15",
+   "16",
+   "17"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g25": {
+  "question": "Which is NOT a federal state of the Federal Republic of Germany?",
+  "answers": [
+   "Alsace-Lorraine",
+   "North Rhine-Westphalia",
+   "Mecklenburg-Western Pomerania",
+   "Saxony-Anhalt"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g26": {
+  "question": "Germany is …",
+  "answers": [
+   "a communist republic.",
+   "a democratic and social federal state.",
+   "a capitalist and social monarchy.",
+   "a social and socialist federal state."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g27": {
+  "question": "Germany is …",
+  "answers": [
+   "a socialist state.",
+   "a federal state.",
+   "a dictatorship.",
+   "a monarchy."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g28": {
+  "question": "Who elects the members of the Bundestag in Germany?",
+  "answers": [
+   "the military",
+   "the economy",
+   "the eligible electorate",
+   "the administration"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g29": {
+  "question": "Which animal is the heraldic animal of the Federal Republic of Germany?",
+  "answers": [
+   "Lion",
+   "Eagle",
+   "Bear",
+   "Horse"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g30": {
+  "question": "What is NOT a feature of our democracy?",
+  "answers": [
+   "regular elections",
+   "press censorship",
+   "freedom of opinion",
+   "multiple parties"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g31": {
+  "question": "In Germany, the cooperation of parties to form a government is called a …",
+  "answers": [
+   "Unity.",
+   "Coalition.",
+   "Ministry.",
+   "Parliamentary group."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g32": {
+  "question": "Which is NOT a branch of state power in Germany?",
+  "answers": [
+   "Legislation",
+   "Government",
+   "Press",
+   "Judiciary"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g33": {
+  "question": "Which statement is correct? In Germany …",
+  "answers": [
+   "the state and religious communities are separate from each other.",
+   "religious communities form the state.",
+   "the state is dependent on religious communities.",
+   "the state and religious communities form a single entity."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g34": {
+  "question": "What is Germany NOT?",
+  "answers": [
+   "a democracy",
+   "a constitutional state",
+   "a monarchy",
+   "a welfare state"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g35": {
+  "question": "How does the German government finance social insurance?",
+  "answers": [
+   "Church tax",
+   "Social security contributions",
+   "Donations",
+   "Membership fees"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g36": {
+  "question": "Which measure provides social security in Germany?",
+  "answers": [
+   "health insurance",
+   "car insurance",
+   "property insurance",
+   "liability insurance"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g37": {
+  "question": "What are the heads of government of most German federal states called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Senator",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g38": {
+  "question": "The Federal Republic of Germany is a democratic and social …",
+  "answers": [
+   "association of states.",
+   "federal state.",
+   "confederation of states.",
+   "unitary state."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g39": {
+  "question": "What does every German federal state have?",
+  "answers": [
+   "its own foreign minister",
+   "its own currency",
+   "its own army",
+   "its own government"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g40": {
+  "question": "With which words does the German national anthem begin?",
+  "answers": [
+   "Peoples, hear the signals …",
+   "Unity and justice and freedom …",
+   "Joy, beautiful spark of the gods …",
+   "Germany, united fatherland …"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g41": {
+  "question": "Why are there more than one party in a democracy?",
+  "answers": [
+   "because this allows the diverse opinions of citizens to be represented",
+   "to limit corruption in politics",
+   "to prevent political demonstrations",
+   "to stimulate economic competition"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g42": {
+  "question": "Who enacts a new law in Germany?",
+  "answers": [
+   "the government",
+   "the parliament",
+   "the courts",
+   "the police"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g43": {
+  "question": "When can a political party be banned in Germany?",
+  "answers": [
+   "if its election campaign is too expensive",
+   "if it fights against the constitution",
+   "if it criticizes the head of state",
+   "if its program proposes a new direction"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g44": {
+  "question": "Whom can citizens in Germany NOT directly elect?",
+  "answers": [
+   "Members of the European Parliament",
+   "The Federal President",
+   "State parliament members",
+   "Members of the Bundestag"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g45": {
+  "question": "To which type of insurance does long-term care insurance belong?",
+  "answers": [
+   "Social insurance",
+   "Accident insurance",
+   "Home contents insurance",
+   "Liability and fire insurance"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g46": {
+  "question": "The German state has many responsibilities. Which of the following IS one of them?",
+  "answers": [
+   "It builds roads and schools.",
+   "It sells food and clothing.",
+   "It provides all residents with newspapers free of charge.",
+   "It produces cars and buses."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g47": {
+  "question": "The German state has many responsibilities. Which of the following is NOT one of them?",
+  "answers": [
+   "It pays for vacation trips for all citizens.",
+   "It pays child benefit.",
+   "It supports museums.",
+   "It supports female and male athletes."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g48": {
+  "question": "Which body is NOT a constitutional organ of Germany?",
+  "answers": [
+   "the Bundesrat",
+   "the Federal President",
+   "the citizens' assembly",
+   "the government"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g49": {
+  "question": "Who determines educational policy in Germany?",
+  "answers": [
+   "teachers",
+   "the federal states",
+   "the Ministry of Family Affairs",
+   "the universities"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g50": {
+  "question": "The economic system in Germany is called …",
+  "answers": [
+   "free centrally planned economy.",
+   "social market economy.",
+   "controlled centrally planned economy.",
+   "planned economy."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g51": {
+  "question": "It is NOT part of a democratic rule-of-law state that …",
+  "answers": [
+   "people can express criticism of the government.",
+   "citizens are allowed to participate in peaceful demonstrations.",
+   "people are arrested without cause by a private police force.",
+   "someone commits a crime and is therefore arrested."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g52": {
+  "question": "What does \"popular sovereignty\" mean? All state authority emanates from the …",
+  "answers": [
+   "people.",
+   "Bundestag.",
+   "Prussian king.",
+   "Federal Constitutional Court."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g53": {
+  "question": "What does \"Rechtsstaat\" (rule of law) mean in Germany?",
+  "answers": [
+   "The state is right.",
+   "There are only right-wing parties.",
+   "Citizens decide on laws.",
+   "The state must abide by the laws."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g54": {
+  "question": "Which is NOT a branch of state power in Germany?",
+  "answers": [
+   "Legislative",
+   "Judiciary",
+   "Executive",
+   "Directive"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g55": {
+  "question": "What does this picture show?",
+  "answers": [
+   "the seat of the Bundestag in Berlin",
+   "the Federal Constitutional Court in Karlsruhe",
+   "the Bundesrat building in Berlin",
+   "the Federal Chancellery in Berlin"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g56": {
+  "question": "Which office belongs to municipal administration in Germany?",
+  "answers": [
+   "Parish office",
+   "Public order office",
+   "Tax office",
+   "Federal Foreign Office"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g57": {
+  "question": "Who is usually elected President of the German Bundestag?",
+  "answers": [
+   "the oldest member of parliament",
+   "the Minister-President of the largest federal state",
+   "a former Federal Chancellor",
+   "one member of parliament from the strongest parliamentary group"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g59": {
+  "question": "How many years ago did a Jewish community first exist on the territory of present-day Germany?",
+  "answers": [
+   "about 300 years ago",
+   "about 700 years ago",
+   "about 1150 years ago",
+   "about 1700 years ago"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g60": {
+  "question": "In Germany, the Bundestag and Bundesrat belong to the …",
+  "answers": [
+   "Executive.",
+   "Legislature.",
+   "Directive.",
+   "Judiciary."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g61": {
+  "question": "What does \"popular sovereignty\" mean?",
+  "answers": [
+   "The king/queen rules over the people.",
+   "The Federal Constitutional Court stands above the constitution.",
+   "The interest groups exercise sovereignty together with the government.",
+   "State power emanates from the people."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g62": {
+  "question": "When the parliament of a German state is elected, it is called ...",
+  "answers": [
+   "Municipal elections.",
+   "State election.",
+   "European elections.",
+   "Federal election."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g63": {
+  "question": "What does NOT belong to the executive branch in Germany?",
+  "answers": [
+   "the police",
+   "the courts",
+   "the tax office",
+   "the ministries"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g64": {
+  "question": "Today, the Federal Republic of Germany is organized into …",
+  "answers": [
+   "four occupation zones.",
+   "an eastern state and a western state.",
+   "16 cantons.",
+   "Federation, states, and municipalities."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g65": {
+  "question": "It is not one of the tasks of the German Bundestag to ...",
+  "answers": [
+   "Draft laws.",
+   "to control the federal government.",
+   "to elect the Federal Chancellor.",
+   "to form the Federal Cabinet."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g66": {
+  "question": "Which cities have the largest Jewish communities in Germany?",
+  "answers": [
+   "Berlin and Munich",
+   "Hamburg and Essen",
+   "Nuremberg and Stuttgart",
+   "Worms and Speyer"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g67": {
+  "question": "What is primarily a task of the federal states in Germany?",
+  "answers": [
+   "Defense policy",
+   "Foreign policy",
+   "Economic policy",
+   "Education policy"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g68": {
+  "question": "Why does the state control the school system in Germany?",
+  "answers": [
+   "because there are only state schools in Germany",
+   "because all pupils must have a school-leaving certificate",
+   "because there are different schools in the federal states",
+   "because it is his task according to the Basic Law"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g69": {
+  "question": "Germany has a three-tier administrative structure. What is the lowest political level called?",
+  "answers": [
+   "City councils",
+   "District administrators",
+   "Municipalities",
+   "District offices"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g71": {
+  "question": "Where does the German Chancellor spend most of his or her time? Most often, he/she is...",
+  "answers": [
+   "in Bonn, because that's where the Federal Chancellery and the Bundestag are located.",
+   "at Schloss Meseberg, the guest house of the Federal Government, to receive state guests.",
+   "at Bellevue Palace, the official residence of the Federal President, to receive state guests.",
+   "in Berlin, because the Federal Chancellery and the Bundestag are located there."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g72": {
+  "question": "What is the name of the current Chancellor of Germany?",
+  "answers": [
+   "Gerhard Schröder",
+   "Angela Merkel",
+   "Ursula von der Leyen",
+   "Friedrich Merz"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g73": {
+  "question": "The two largest parliamentary groups in the German Bundestag are currently called …",
+  "answers": [
+   "CDU/CSU and AfD.",
+   "Die Linke and Bündnis 90/Die Grünen.",
+   "Bündnis 90/Die Grünen and SPD.",
+   "Die Linke and CDU/CSU."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g74": {
+  "question": "What is the parliament for all of Germany called?",
+  "answers": [
+   "Federal Convention",
+   "People's Chamber",
+   "Bundestag",
+   "Federal Court of Justice"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g75": {
+  "question": "What is the name of Germany's current head of state?",
+  "answers": [
+   "Frank-Walter Steinmeier",
+   "Bärbel Bas",
+   "Bodo Ramelow",
+   "Joachim Gauck"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g76": {
+  "question": "What does the abbreviation CDU stand for in Germany?",
+  "answers": [
+   "Christian German Union",
+   "Club of German Entrepreneurs",
+   "Christian German Environmental Protection",
+   "Christian Democratic Union"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g77": {
+  "question": "What is the Bundeswehr?",
+  "answers": [
+   "the German police",
+   "a German port",
+   "a German citizens' initiative",
+   "the German army"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g78": {
+  "question": "What does the abbreviation SPD stand for?",
+  "answers": [
+   "Socialist Party of Germany",
+   "Social Policy Party of Germany",
+   "Social Democratic Party of Germany",
+   "Social Justice Party of Germany"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g79": {
+  "question": "What does the abbreviation FDP stand for in Germany?",
+  "answers": [
+   "Peaceful Demonstrative Party",
+   "Free Germany Party",
+   "Leading Democratic Party",
+   "Free Democratic Party"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g80": {
+  "question": "Which court in Germany is responsible for interpreting the Basic Law?",
+  "answers": [
+   "Higher Regional Court",
+   "Local Court",
+   "Federal Constitutional Court",
+   "Administrative Court"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g81": {
+  "question": "Who elects the Federal Chancellor in Germany?",
+  "answers": [
+   "the Federal Council",
+   "the Federal Convention",
+   "the people",
+   "the Bundestag"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g83": {
+  "question": "Who elects the German Chancellor?",
+  "answers": [
+   "the people",
+   "the Federal Convention",
+   "the Bundestag",
+   "the Federal Government"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g84": {
+  "question": "What is the main task of the German Federal President? She/he ...",
+  "answers": [
+   "rules the country.",
+   "drafts the laws",
+   "represents the country.",
+   "monitors compliance with the law."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g85": {
+  "question": "Who forms the German Bundesrat?",
+  "answers": [
+   "the members of the Bundestag",
+   "the Ministers of the Federal Government",
+   "the government representatives of the federal states",
+   "the party members"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g86": {
+  "question": "Who elects the Federal President in Germany?",
+  "answers": [
+   "the Federal Convention",
+   "the Federal Council",
+   "the Federal Parliament",
+   "the Federal Constitutional Court"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g88": {
+  "question": "The parliamentary opposition in the German Bundestag ...",
+  "answers": [
+   "controls the government.",
+   "decides who will become Federal Minister.",
+   "determines who sits in the Federal Council.",
+   "proposes the heads of government of the federal states."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g89": {
+  "question": "What is the association of a party's members of parliament called in Germany?",
+  "answers": [
+   "Association",
+   "Council of Elders",
+   "Parliamentary group",
+   "Opposition"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g90": {
+  "question": "The German federal states participate in federal legislation through …",
+  "answers": [
+   "the Bundesrat.",
+   "the Federal Convention.",
+   "the Bundestag.",
+   "the federal government."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g91": {
+  "question": "In Germany, a change of government in a federal state can affect federal politics. Governing becomes …",
+  "answers": [
+   "harder, if this changes the majority in the Bundestag.",
+   "easier, if new parties enter the Bundesrat.",
+   "harder, if this changes the majority in the Bundesrat.",
+   "easier, if it is a wealthy federal state."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g92": {
+  "question": "What does the abbreviation CSU stand for in Germany?",
+  "answers": [
+   "Christian Secure Union",
+   "Christian South German Union",
+   "Christian Social Entrepreneurs' Association",
+   "Christian Social Union"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g93": {
+  "question": "The more \"second votes\" a party receives in a federal election, the …",
+  "answers": [
+   "fewer first votes it can have.",
+   "more of the party's direct candidates enter parliament.",
+   "greater the risk of having to form a coalition.",
+   "more seats the party gets in parliament."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g94": {
+  "question": "From what age can one participate in the election to the German Bundestag?",
+  "answers": [
+   "16",
+   "18",
+   "21",
+   "23"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g95": {
+  "question": "What applies to most children in Germany?",
+  "answers": [
+   "Compulsory voting",
+   "Compulsory schooling",
+   "Confidentiality obligation",
+   "Compulsory religion"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g96": {
+  "question": "How can someone who denies the Holocaust be punished?",
+  "answers": [
+   "Reduction of social benefits",
+   "up to 100 hours of community service",
+   "not at all; Holocaust denial is permitted",
+   "with imprisonment of up to five years or a fine"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g97": {
+  "question": "What does one automatically pay in Germany when permanently employed?",
+  "answers": [
+   "Social insurance",
+   "Social welfare",
+   "Child benefit",
+   "Housing benefit"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g98": {
+  "question": "When members of the German Bundestag change their parliamentary group, ...",
+  "answers": [
+   "they are no longer allowed to participate in parliamentary sittings.",
+   "the government may lose its majority.",
+   "the Federal President must give his/her consent in advance.",
+   "the voters of these deputies may vote again."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g99": {
+  "question": "Who pays for social security in Germany?",
+  "answers": [
+   "Employers and employees",
+   "Employees only",
+   "all nationals",
+   "Employers only"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g100": {
+  "question": "What does NOT belong to statutory social insurance?",
+  "answers": [
+   "life insurance",
+   "statutory pension insurance",
+   "unemployment insurance",
+   "long-term care insurance"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g101": {
+  "question": "Trade unions are interest groups of the ...",
+  "answers": [
+   "young people.",
+   "employees.",
+   "pensioners.",
+   "employers."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g102": {
+  "question": "What can you be honored with in the Federal Republic of Germany if you have made a special achievement in the political, economic, cultural, intellectual or social field? With the ...",
+  "answers": [
+   "Order of Merit of the Federal Republic of Germany",
+   "Federal Eagle",
+   "Patriotic Order of Merit",
+   "Honorary title \"Hero of the German Democratic Republic\""
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g103": {
+  "question": "What is called a \"traffic light coalition\" in Germany? The cooperation ...",
+  "answers": [
+   "of the CDU and CSU parliamentary groups in the Bundestag",
+   "of SPD, FDP and Bündnis 90/Die Grünen in one government",
+   "of CSU, Die LINKE and Bündnis 90/Die Grünen in one government",
+   "of the parliamentary groups of the CDU and SPD"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g104": {
+  "question": "A woman in Germany loses her job. What must NOT be the reason for this dismissal?",
+  "answers": [
+   "The woman is sick for a long time and unable to work.",
+   "The woman was often late for work.",
+   "The woman does personal things during work hours.",
+   "The woman is having a child and her boss knows it."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g105": {
+  "question": "What is the task of poll workers in Germany?",
+  "answers": [
+   "They help old people cast their votes in the polling booth.",
+   "They write the election notifications before the election.",
+   "They pass on interim results to the media.",
+   "They count the votes after the end of the election."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g106": {
+  "question": "In Germany, volunteer poll workers help with the elections. What is the task of poll workers?",
+  "answers": [
+   "They help children and old people to vote.",
+   "They write cards and letters indicating the polling station.",
+   "They pass on interim results to journalists.",
+   "They count the votes after the end of the election."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g107": {
+  "question": "For how many years is the Bundestag elected in Germany?",
+  "answers": [
+   "2 years",
+   "4 years",
+   "6 years",
+   "8 years"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g109": {
+  "question": "How often are federal elections normally held in Germany?",
+  "answers": [
+   "every three years",
+   "every four years",
+   "every five years",
+   "every six years"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g110": {
+  "question": "For how many years is the Bundestag elected in Germany?",
+  "answers": [
+   "2 years",
+   "3 years",
+   "4 years",
+   "5 years"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g111": {
+  "question": "Which actions relating to the State of Israel are prohibited in Germany?",
+  "answers": [
+   "publicly criticizing Israel's policies",
+   "displaying an Israeli flag on private property",
+   "a discussion about Israel's policies",
+   "publicly calling for the destruction of Israel"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g112": {
+  "question": "Elections in Germany are …",
+  "answers": [
+   "special.",
+   "secret.",
+   "profession-based.",
+   "gender-dependent."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g113": {
+  "question": "Elections in Germany are won by the party that ...",
+  "answers": [
+   "gets the most votes.",
+   "was elected by the majority of men.",
+   "received the most votes among the workers.",
+   "has received the most first votes for their chancellor candidate."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g114": {
+  "question": "Participating in democratic elections in Germany is …",
+  "answers": [
+   "an obligation.",
+   "a right.",
+   "a compulsion.",
+   "a burden."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g115": {
+  "question": "What does \"active voting right\" mean in Germany?",
+  "answers": [
+   "One can be elected (be a candidate).",
+   "One must go vote.",
+   "One can vote.",
+   "One must go to the vote count."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g116": {
+  "question": "If you are allowed to vote in a Bundestag election in Germany, this is called …",
+  "answers": [
+   "active election campaign.",
+   "active election procedure.",
+   "active election campaign.",
+   "active voting right."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g117": {
+  "question": "What percentage of second votes do parties have to get at least to be elected to the German Bundestag?",
+  "answers": [
+   "3%",
+   "4%",
+   "5%",
+   "6%"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g118": {
+  "question": "Who may become a member of the approximately 40 Jewish Makkabi sports clubs?",
+  "answers": [
+   "only Germans",
+   "only Israelis",
+   "only religious people",
+   "all people"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g119": {
+  "question": "Elections in Germany are free. What does that mean?",
+  "answers": [
+   "All convicted criminals are not allowed to vote.",
+   "If I want to vote, my employer must give me time off",
+   "Each person can decide without coercion whether they want to vote and whom they want to vote for.",
+   "I am free to decide where I want to vote."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g120": {
+  "question": "The electoral system in Germany is a …",
+  "answers": [
+   "census suffrage.",
+   "three-class voting system.",
+   "majority and proportional representation system.",
+   "universal male suffrage."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g121": {
+  "question": "A party wants to enter the German Bundestag. However, it must have a minimum share of votes. That is...",
+  "answers": [
+   "5% hurdle.",
+   "Admission limit.",
+   "Underlying.",
+   "Guideline."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g122": {
+  "question": "What principle governs elections in Germany? Elections in Germany are …",
+  "answers": [
+   "free, equal, secret.",
+   "open, secure, free.",
+   "closed, equal, secure.",
+   "secure, open, voluntary."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g123": {
+  "question": "What is the \"5% hurdle\" in Germany?",
+  "answers": [
+   "Voting regulation in the Bundestag for small parties",
+   "Attendance control in the Bundestag for votes",
+   "Minimum share of votes to get into parliament",
+   "Attendance check in the Bundesrat for votes"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g124": {
+  "question": "The Bundestag election in Germany is the election ...",
+  "answers": [
+   "of the Federal Chancellor.",
+   "of the parliaments of the federal states.",
+   "of the Parliament for Germany.",
+   "of the Federal President."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g125": {
+  "question": "In a democracy, one function of regular elections, ...",
+  "answers": [
+   "to force citizens to cast their votes.",
+   "to enable the change of government according to the will of the majority of voters.",
+   "to maintain existing laws in the country.",
+   "to give more power to the poor."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g126": {
+  "question": "What do eligible voters in Germany get before an election?",
+  "answers": [
+   "a voter's notification from the municipality",
+   "a voting permit from the Federal President",
+   "a notification from the Federal Assembly",
+   "a notification from the parish office"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g127": {
+  "question": "Why is there the 5% hurdle in the electoral law of the Federal Republic of Germany? It exists because...",
+  "answers": [
+   "the programs of many small parties have many things in common.",
+   "citizens can lose their bearings with many small parties.",
+   "many small parties make it difficult to form a government.",
+   "the small parties do not have so much money to pay the politicians."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g128": {
+  "question": "Members of parliament who are elected by the citizens are called ...",
+  "answers": [
+   "Deputies.",
+   "Chancellors.",
+   "Ambassadors.",
+   "Minister-Presidents."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g129": {
+  "question": "In Germany, elections are held by the people ...",
+  "answers": [
+   "the Federal Chancellor.",
+   "the Minister-President of a federal state.",
+   "the Bundestag.",
+   "the Federal President."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g131": {
+  "question": "In Germany, a mayor is ...",
+  "answers": [
+   "the head of a school",
+   "the head of a bank",
+   "the head of a municipality",
+   "the chairman of a party"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g132": {
+  "question": "Many people in Germany work voluntarily in their free time. What does that mean?",
+  "answers": [
+   "They work as soldiers.",
+   "They work voluntarily and unpaid in clubs and associations.",
+   "You work in the federal government.",
+   "They work in a hospital and earn money in the process."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g133": {
+  "question": "What is allowed in Bundestag and state parliament elections in Germany?",
+  "answers": [
+   "The husband votes on behalf of his wife too.",
+   "One can cast a vote by postal ballot.",
+   "One can vote by phone on election day.",
+   "Children from age 14 may vote."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g134": {
+  "question": "They want to abolish the bus line that you always use to get to work. What can you do to maintain the bus line?",
+  "answers": [
+   "I participate in a citizens' initiative for the preservation of the bus line or found an initiative myself.",
+   "I become a member of a sports club and train cycling.",
+   "I am contacting the tax office because, as a taxpayer, I have a right to the bus line.",
+   "I write a letter to the forestry office of the municipality."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g135": {
+  "question": "Who do the trade unions in Germany represent?",
+  "answers": [
+   "large companies",
+   "small businesses",
+   "Independent",
+   "Employees"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g137": {
+  "question": "Which court is responsible for workplace conflicts in Germany?",
+  "answers": [
+   "the family court",
+   "the criminal court",
+   "the labor court",
+   "the local court"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g138": {
+  "question": "What can I do in Germany if my employer has wrongly dismissed me?",
+  "answers": [
+   "continue to work and be friendly to the boss",
+   "conduct dunning proceedings against the employer",
+   "File an action for protection against dismissal",
+   "report the employer to the police"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g139": {
+  "question": "When does a trial occur in Germany? When someone …",
+  "answers": [
+   "converts to another religion.",
+   "has committed a crime and is charged.",
+   "holds a different opinion than the government.",
+   "has parked their car wrong and it gets towed."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g141": {
+  "question": "Who advises people in Germany on legal issues and represents them in court?",
+  "answers": [
+   "a lawyer",
+   "one judge",
+   "a lay judge",
+   "a public prosecutor"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g142": {
+  "question": "What is the main task of a judge in Germany? A judge ...",
+  "answers": [
+   "represents citizens before a court of law",
+   "works in a court and pronounces judgments",
+   "amends laws",
+   "supervises juveniles in court"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g143": {
+  "question": "A judge in Germany belongs to the ...",
+  "answers": [
+   "Judiciary",
+   "Executive.",
+   "Operative",
+   "Legislative"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g144": {
+  "question": "In Germany, a judge belongs to the ...",
+  "answers": [
+   "executive power.",
+   "judicial power.",
+   "planning power.",
+   "legislative power."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g145": {
+  "question": "In Germany, state power is divided. For which state authority does a judge work? For the ...",
+  "answers": [
+   "Judiciary",
+   "Executive",
+   "Press",
+   "Legislative"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g146": {
+  "question": "What is a proceeding before a court called in Germany?",
+  "answers": [
+   "Program",
+   "Procedure",
+   "Protocol",
+   "Trial/proceeding"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g147": {
+  "question": "What is the work of a judge in Germany?",
+  "answers": [
+   "Governing Germany",
+   "Dispense justice",
+   "Create plans",
+   "Enact laws"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g148": {
+  "question": "What is a task of the police in Germany?",
+  "answers": [
+   "to defend the country",
+   "to wiretap citizens",
+   "to pass laws",
+   "to monitor compliance with laws"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g149": {
+  "question": "What is an example of anti-Semitic behavior?",
+  "answers": [
+   "to attend a Jewish festival",
+   "criticize the Israeli government",
+   "to deny the Holocaust",
+   "play football against Jews"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g151": {
+  "question": "Who built the Berlin Wall?",
+  "answers": [
+   "Great Britain",
+   "the GDR",
+   "the Federal Republic of Germany",
+   "the USA"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g152": {
+  "question": "When were the National Socialists with Adolf Hitler in power in Germany?",
+  "answers": [
+   "1918 to 1923",
+   "1932 to 1950",
+   "1933 to 1945",
+   "1945 to 1989"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g153": {
+  "question": "What happened on May 8, 1945?",
+  "answers": [
+   "Death of Adolf Hitler",
+   "Start of the Berlin Wall's construction",
+   "Election of Konrad Adenauer as Chancellor",
+   "End of WWII in Europe"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g154": {
+  "question": "When did World War II end?",
+  "answers": [
+   "1933",
+   "1945",
+   "1949",
+   "1961"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g155": {
+  "question": "When were the National Socialists in power in Germany?",
+  "answers": [
+   "1888 to 1918",
+   "1921 to 1934",
+   "1933 to 1945",
+   "1949 to 1963"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g156": {
+  "question": "In what year did Hitler become Reich Chancellor?",
+  "answers": [
+   "1923",
+   "1927",
+   "1933",
+   "1936"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g157": {
+  "question": "In 1933, the National Socialists with Adolf Hitler established in Germany …",
+  "answers": [
+   "a dictatorship.",
+   "a democratic state.",
+   "a monarchy.",
+   "a principality."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g158": {
+  "question": "The \"Third Reich\" was a …",
+  "answers": [
+   "Dictatorship.",
+   "Democracy.",
+   "Monarchy.",
+   "Council republic."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g159": {
+  "question": "What did not exist in Germany during the National Socialist era?",
+  "answers": [
+   "free elections",
+   "Press censorship",
+   "arbitrary arrests",
+   "Persecution of the Jews"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g160": {
+  "question": "Which war lasted from 1939 to 1945?",
+  "answers": [
+   "World War I",
+   "World War II",
+   "the Vietnam War",
+   "the Gulf War"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g161": {
+  "question": "What characterized the Nazi state? A policy …",
+  "answers": [
+   "of state racism",
+   "of freedom of speech",
+   "of general freedom of religion",
+   "of developing democracy"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g162": {
+  "question": "Claus Schenk Graf von Stauffenberg became known for …",
+  "answers": [
+   "a gold medal at the 1936 Olympics.",
+   "building the Reichstag building.",
+   "building up the Wehrmacht.",
+   "the assassination attempt on Hitler on July 20, 1944."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g163": {
+  "question": "In what year did the National Socialists destroy synagogues and Jewish businesses in Germany?",
+  "answers": [
+   "1925",
+   "1930",
+   "1938",
+   "1945"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g164": {
+  "question": "What happened on November 9, 1938 in Germany?",
+  "answers": [
+   "World War II begins with the attack on Poland.",
+   "The Nazis lose an election and dissolve the Reichstag.",
+   "Jewish businesses and synagogues are destroyed by Nazis and their supporters.",
+   "Hitler becomes Reich President and bans all parties."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g165": {
+  "question": "What was the name of the first Federal Chancellor of Germany?",
+  "answers": [
+   "Konrad Adenauer",
+   "Kurt Georg Kiesinger",
+   "Helmut Schmidt",
+   "Willy Brandt"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g166": {
+  "question": "At which demonstrations in Germany did people chant \"We are the people\"?",
+  "answers": [
+   "at the 1953 workers' uprising in the GDR",
+   "at the 1968 demonstrations in West Germany",
+   "at the 1985 anti-nuclear demonstrations in West Germany",
+   "at the 1989 Monday demonstrations in the GDR"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g167": {
+  "question": "Which countries were called the \"Allied occupying powers\" in Germany after WWII?",
+  "answers": [
+   "Soviet Union, Great Britain, Poland, Sweden",
+   "France, Soviet Union, Italy, Japan",
+   "USA, Soviet Union, Spain, Portugal",
+   "USA, Soviet Union, Great Britain, France"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g168": {
+  "question": "Which country was NOT an \"Allied occupying power\" in Germany?",
+  "answers": [
+   "USA",
+   "Soviet Union",
+   "France",
+   "Japan"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g169": {
+  "question": "When was the Federal Republic of Germany founded?",
+  "answers": [
+   "1939",
+   "1945",
+   "1949",
+   "1951"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g170": {
+  "question": "What existed in Germany during the Nazi era?",
+  "answers": [
+   "the ban on political parties",
+   "the right to free personal development",
+   "freedom of the press",
+   "protection of human dignity"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g171": {
+  "question": "Social market economy means the economy …",
+  "answers": [
+   "is regulated solely by supply and demand.",
+   "is planned and controlled by the state, disregarding supply and demand.",
+   "is oriented toward foreign demand.",
+   "follows supply and demand, but the state ensures social balance."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g172": {
+  "question": "In which occupation zone was the GDR founded? In the ...",
+  "answers": [
+   "American occupation zone",
+   "French occupation zone",
+   "British occupation zone",
+   "Soviet occupation zone"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g173": {
+  "question": "The Federal Republic of Germany is a founding member of the …",
+  "answers": [
+   "North Atlantic Treaty (NATO).",
+   "United Nations (UN).",
+   "European Union (EU).",
+   "Warsaw Pact."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g174": {
+  "question": "When was the GDR founded?",
+  "answers": [
+   "1947",
+   "1949",
+   "1953",
+   "1956"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g175": {
+  "question": "How many occupation zones existed in Germany after WWII?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g176": {
+  "question": "How were Germany's occupation zones divided after 1945?",
+  "answers": [
+   "1=Great Britain, 2=Soviet Union, 3=France, 4=USA",
+   "1=Soviet Union, 2=Great Britain, 3=USA, 4=France",
+   "1=Great Britain, 2=Soviet Union, 3=USA, 4=France",
+   "1=Great Britain, 2=USA, 3=Soviet Union, 4=France"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g177": {
+  "question": "Which German city was divided into four sectors after WWII?",
+  "answers": [
+   "Munich",
+   "Berlin",
+   "Dresden",
+   "Frankfurt/Oder"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g178": {
+  "question": "From June 1948 to May 1949, the citizens of West Berlin were supplied by an airlift. What circumstance was responsible for this?",
+  "answers": [
+   "For France, supplying the West Berlin population by plane was more cost-effective.",
+   "The American soldiers were afraid of robberies during land transport.",
+   "For Great Britain, supply via the airlift was faster.",
+   "The Soviet Union interrupted all traffic by land."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g179": {
+  "question": "How did WWII officially end in Europe?",
+  "answers": [
+   "with the death of Adolf Hitler",
+   "through Germany's unconditional surrender",
+   "with the German withdrawal from occupied territories",
+   "through a revolution in Germany"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g180": {
+  "question": "The first Federal Chancellor of Germany was …",
+  "answers": [
+   "Ludwig Erhard.",
+   "Willy Brandt.",
+   "Konrad Adenauer.",
+   "Gerhard Schröder."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g181": {
+  "question": "What did Willy Brandt want to express with his kneeling gesture in 1970 at the former Jewish ghetto in Warsaw?",
+  "answers": [
+   "He submitted to the former Allied powers.",
+   "He asked Poland and Polish Jews for forgiveness.",
+   "He showed his humility before the Warsaw Pact.",
+   "He said a prayer at the Tomb of the Unknown Soldier."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g182": {
+  "question": "What is a Jewish house of worship called?",
+  "answers": [
+   "Basilica",
+   "Mosque",
+   "Synagogue",
+   "Church"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g183": {
+  "question": "When was the \"economic miracle\" (Wirtschaftswunder) in West Germany?",
+  "answers": [
+   "the 1940s",
+   "the 1950s",
+   "the 1970s",
+   "the 1980s"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g184": {
+  "question": "On what legal basis was the State of Israel founded?",
+  "answers": [
+   "a United Nations resolution",
+   "a decision of the Zionist Congress",
+   "a proposal by the German Federal Government",
+   "a proposal by the USSR"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g185": {
+  "question": "What did the phrase \"Iron Curtain\" stand for? For the isolation ...",
+  "answers": [
+   "of the Warsaw Pact against the West",
+   "Northern Germany against Southern Germany",
+   "Nazi Germany against the Allies",
+   "Europe against the USA"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g186": {
+  "question": "In 1953 there was an uprising in the GDR, long commemorated by a holiday in West Germany. When was it?",
+  "answers": [
+   "May 1",
+   "June 17",
+   "July 20",
+   "November 9"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g187": {
+  "question": "Which German state had a black-red-gold flag with hammer, compass, and wreath of grain?",
+  "answers": [
+   "Prussia",
+   "Federal Republic of Germany",
+   "\"Third Reich\"",
+   "GDR"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g188": {
+  "question": "In what year was the Berlin Wall built?",
+  "answers": [
+   "1953",
+   "1956",
+   "1959",
+   "1961"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g189": {
+  "question": "When did the GDR build the Berlin Wall?",
+  "answers": [
+   "1919",
+   "1933",
+   "1961",
+   "1990"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g190": {
+  "question": "What does the abbreviation GDR stand for?",
+  "answers": [
+   "Third German Broadcasting",
+   "The German Republic",
+   "Third German Republic",
+   "German Democratic Republic"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g191": {
+  "question": "When was the Berlin Wall opened for everyone?",
+  "answers": [
+   "1987",
+   "1989",
+   "1992",
+   "1995"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g192": {
+  "question": "Which present-day German federal state used to belong to the GDR?",
+  "answers": [
+   "Brandenburg",
+   "Bavaria",
+   "Saarland",
+   "Hesse"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g193": {
+  "question": "From 1961 to 1989, Berlin was …",
+  "answers": [
+   "without a mayor.",
+   "its own state.",
+   "divided by a wall.",
+   "only accessible by plane."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g194": {
+  "question": "On October 3, Germany celebrates the Day of German …",
+  "answers": [
+   "Unity.",
+   "Nation.",
+   "Federal States.",
+   "Cities."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g195": {
+  "question": "Which present-day German federal state used to belong to the GDR?",
+  "answers": [
+   "Hesse",
+   "Saxony-Anhalt",
+   "North Rhine-Westphalia",
+   "Saarland"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g196": {
+  "question": "Why is the autumn 1989 period in the GDR called \"Die Wende\" (The Turning Point)? During this time, the GDR changed politically …",
+  "answers": [
+   "from a dictatorship to a democracy.",
+   "from a liberal market economy to socialism.",
+   "from a monarchy to social democracy.",
+   "from a religious state to a communist state."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g197": {
+  "question": "Which present-day German federal state used to belong to the GDR?",
+  "answers": [
+   "Thuringia",
+   "Hesse",
+   "Bavaria",
+   "Bremen"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g198": {
+  "question": "Which present-day German federal state used to belong to the GDR?",
+  "answers": [
+   "Bavaria",
+   "Lower Saxony",
+   "Saxony",
+   "Baden-Württemberg"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g199": {
+  "question": "What did the abbreviation \"Stasi\" refer to in the GDR?",
+  "answers": [
+   "the parliament.",
+   "the Ministry for State Security.",
+   "a governing party.",
+   "the Ministry of Public Education."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g200": {
+  "question": "Which present-day German federal state used to belong to the GDR?",
+  "answers": [
+   "Hesse",
+   "Schleswig-Holstein",
+   "Mecklenburg-Western Pomerania",
+   "Saarland"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g201": {
+  "question": "Which of the following lists contains only federal states that belonged to the territory of the former GDR?",
+  "answers": [
+   "Lower Saxony, North Rhine-Westphalia, Hesse, Schleswig-Holstein, Brandenburg",
+   "Mecklenburg-Western Pomerania, Brandenburg, Saxony, Saxony-Anhalt, Thuringia",
+   "Bavaria, Baden-Württemberg, Rhineland-Palatinate, Thuringia, Saxony",
+   "Saxony, Thuringia, Hesse, Lower Saxony, Brandenburg"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g202": {
+  "question": "Whose side was the GDR on during the \"Cold War\"?",
+  "answers": [
+   "to the Western powers",
+   "to the Warsaw Pact",
+   "to NATO",
+   "to the non-aligned states"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g203": {
+  "question": "What was the GDR's economic system called?",
+  "answers": [
+   "Market economy",
+   "Planned economy",
+   "Supply and demand",
+   "Capitalism"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g204": {
+  "question": "How did the Federal Republic of Germany and the GDR become one state?",
+  "answers": [
+   "The Federal Republic of Germany occupied the GDR.",
+   "The five eastern federal states of today joined the Federal Republic of Germany.",
+   "The western federal states joined the GDR.",
+   "The GDR occupied the Federal Republic of Germany."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g205": {
+  "question": "With the GDR's accession to West Germany, the new federal states now also belong to the …",
+  "answers": [
+   "the European Union.",
+   "the Warsaw Pact.",
+   "OPEC.",
+   "the European Defense Community."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g206": {
+  "question": "What do the so-called \"Stolpersteine\" (stumbling stones) in Germany commemorate?",
+  "answers": [
+   "famous German politicians",
+   "the victims of National Socialism",
+   "traffic fatalities",
+   "famous Jewish musicians"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g207": {
+  "question": "Which military alliance was the GDR a member of?",
+  "answers": [
+   "in NATO",
+   "in the Confederation of the Rhine",
+   "in the Warsaw Pact",
+   "in the European Alliance"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g208": {
+  "question": "What was the \"Stasi\"?",
+  "answers": [
+   "the secret service in the \"Third Reich\"",
+   "a famous German memorial site",
+   "the GDR's secret service",
+   "a German sports club during WWII"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g209": {
+  "question": "Which was the coat of arms of the German Democratic Republic (GDR)?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g210": {
+  "question": "What happened on June 17, 1953 in the GDR?",
+  "answers": [
+   "the ceremonial accession to the Warsaw Pact",
+   "nationwide strikes and a popular uprising",
+   "the 1st SED party congress",
+   "Fidel Castro's first visit"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g211": {
+  "question": "Which politician is associated with the \"Eastern Treaties\"?",
+  "answers": [
+   "Helmut Kohl",
+   "Willy Brandt",
+   "Mikhail Gorbachev",
+   "Ludwig Erhard"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g212": {
+  "question": "What is Germany's full official name?",
+  "answers": [
+   "Federal State Germany",
+   "Federal States Germany",
+   "Federal Republic of Germany",
+   "Federal District Germany"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g213": {
+  "question": "How many inhabitants does Germany have?",
+  "answers": [
+   "70 million",
+   "78 million",
+   "84 million",
+   "90 million"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g214": {
+  "question": "What colors does the German flag have?",
+  "answers": [
+   "black-red-gold",
+   "red-white-black",
+   "black-red-green",
+   "black-yellow-red"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g215": {
+  "question": "Who is referred to as the \"Chancellor of German Unity\"?",
+  "answers": [
+   "Gerhard Schröder",
+   "Helmut Kohl",
+   "Konrad Adenauer",
+   "Helmut Schmidt"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g216": {
+  "question": "Which symbol can be seen in the plenary hall of the German Bundestag?",
+  "answers": [
+   "the federal eagle",
+   "the flag of the city of Berlin",
+   "the imperial eagle",
+   "the imperial crown"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g217": {
+  "question": "During what period did the German Democratic Republic (GDR) exist?",
+  "answers": [
+   "1919 to 1927",
+   "1933 to 1945",
+   "1945 to 1961",
+   "1949 to 1990"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g218": {
+  "question": "How many federal states joined the Federal Republic of Germany during reunification in 1990?",
+  "answers": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g219": {
+  "question": "The Federal Republic of Germany has closed the borders of today since ...",
+  "answers": [
+   "1933",
+   "1949",
+   "1971",
+   "1990"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g220": {
+  "question": "January 27 is an official day of remembrance in Germany. What does this day commemorate?",
+  "answers": [
+   "the end of WWII",
+   "the adoption of the Basic Law",
+   "German reunification",
+   "the victims of National Socialism (liberation of Auschwitz)"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g221": {
+  "question": "Germany is a member of the Schengen Agreement. What does that mean?",
+  "answers": [
+   "Germans can travel to many European countries without passport control.",
+   "All people can enter Germany without any identity check.",
+   "Germans can travel to any country without passport control.",
+   "Germans can pay with the Euro in any country."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g222": {
+  "question": "Which country is a neighboring country of Germany?",
+  "answers": [
+   "Hungary",
+   "Portugal",
+   "Spain",
+   "Switzerland"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g223": {
+  "question": "Which country is a neighboring country of Germany?",
+  "answers": [
+   "Romania",
+   "Bulgaria",
+   "Poland",
+   "Greece"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g224": {
+  "question": "What does the abbreviation EU stand for?",
+  "answers": [
+   "European Enterprises",
+   "European Union",
+   "Unified Union",
+   "Euro Union"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g225": {
+  "question": "In which other country is there a large German-speaking population?",
+  "answers": [
+   "Czech Republic",
+   "Norway",
+   "Spain",
+   "Austria"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g226": {
+  "question": "What is the flag of the European Union?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g227": {
+  "question": "Which country is a neighboring country of Germany?",
+  "answers": [
+   "Finland",
+   "Denmark",
+   "Norway",
+   "Sweden"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g228": {
+  "question": "What is the GDR's accession to the Federal Republic of Germany in 1990 generally called?",
+  "answers": [
+   "NATO's eastward enlargement",
+   "EU's eastward enlargement",
+   "German reunification",
+   "European Community"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g229": {
+  "question": "Which country is a neighboring country of Germany?",
+  "answers": [
+   "Spain",
+   "Bulgaria",
+   "Norway",
+   "Luxembourg"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g230": {
+  "question": "The European Parliament is elected regularly, namely every ...",
+  "answers": [
+   "5 years",
+   "6 years",
+   "7 years",
+   "8 years"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g231": {
+  "question": "What does the term \"European integration\" mean?",
+  "answers": [
+   "This refers to American immigrants in Europe",
+   "The term refers to the stop of immigration to Europe",
+   "This refers to European emigrants in the USA",
+   "The term refers to the union of European states to form the EU"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g232": {
+  "question": "Who will be elected in the European elections?",
+  "answers": [
+   "the European Commission",
+   "the countries that are allowed to join the EU",
+   "the Members of the European Parliament",
+   "the European Constitution"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g233": {
+  "question": "Which country is a neighboring country of Germany?",
+  "answers": [
+   "Czech Republic",
+   "Bulgaria",
+   "Greece",
+   "Portugal"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g234": {
+  "question": "Where is the seat of the European Parliament?",
+  "answers": [
+   "London",
+   "Paris",
+   "Berlin",
+   "Strasbourg"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g235": {
+  "question": "The then French President Francois Mitterrand and the then German Chancellor Helmut Kohl commemorate the dead of both world wars together in Verdun. What is the European Union's objective at this meeting?",
+  "answers": [
+   "Friendship between England and Germany",
+   "Freedom to travel to all EU countries",
+   "Peace and security in the countries of the EU",
+   "Uniform public holidays in the countries of the EU"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g236": {
+  "question": "How many member states does the EU have today?",
+  "answers": [
+   "21",
+   "23",
+   "25",
+   "27"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g237": {
+  "question": "In 2007, the 50th anniversary of the \"Treaties of Rome\" was celebrated. What was the content of the contracts?",
+  "answers": [
+   "Germany's accession to NATO",
+   "Establishment of the European Economic Community (EEC)",
+   "Germany's obligation to pay reparations",
+   "Determination of the Oder-Neisse line as the eastern border"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g238": {
+  "question": "Where does the European Parliament work?",
+  "answers": [
+   "Paris, London and The Hague",
+   "Strasbourg, Luxembourg and Brussels",
+   "Rome, Bern and Vienna",
+   "Bonn, Zurich and Milan"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g239": {
+  "question": "By what treaties did the Federal Republic of Germany join forces with other states to form the European Economic Community?",
+  "answers": [
+   "through the \"Hamburg Treaties\"",
+   "through the \"Treaties of Rome\"",
+   "through the \"Paris Treaties\"",
+   "through the \"London Treaties\""
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g240": {
+  "question": "Since when do people in Germany pay in cash with the euro?",
+  "answers": [
+   "1995",
+   "1998",
+   "2002",
+   "2005"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g241": {
+  "question": "Mrs. Seger is having a baby. What must she do to receive parental allowance?",
+  "answers": [
+   "She must write to her health insurance provider.",
+   "She must file an application with the parental allowance office.",
+   "She doesn't need to do anything, since she receives it automatically.",
+   "She must ask the employment office for permission."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g242": {
+  "question": "Who decides whether a child goes to kindergarten in Germany?",
+  "answers": [
+   "the state",
+   "the federal states",
+   "the parents/guardians",
+   "the schools"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g243": {
+  "question": "Maik and Sybille want to hold a street demonstration with friends where they live in Germany. What must they do beforehand?",
+  "answers": [
+   "They must register the demonstration.",
+   "They don't need to do anything. One may demonstrate anywhere, anytime in Germany.",
+   "They can't do anything, because demonstrations are basically banned in Germany.",
+   "Maik and Sybille must found a new club, because only clubs may demonstrate."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g244": {
+  "question": "What school-leaving certificate do you normally need to start studying at a university in Germany?",
+  "answers": [
+   "the Abitur",
+   "a diploma",
+   "the power of attorney",
+   "a journeyman's examination"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g245": {
+  "question": "Who is not allowed to live together as a couple in Germany?",
+  "answers": [
+   "Hans (20 years) and Marie (19 years)",
+   "Tom (20 years) and Klaus (45 years)",
+   "Sofie (35 years) and Lisa (40 years)",
+   "Anne (13 years) and Tim (25 years)"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g246": {
+  "question": "From what age is a person legally an adult in Germany?",
+  "answers": [
+   "16",
+   "18",
+   "19",
+   "21"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g247": {
+  "question": "A woman is pregnant. She is particularly protected by the law shortly before and after the birth of her child. What is this protection called?",
+  "answers": [
+   "Parental leave",
+   "Maternity protection",
+   "Birth preparation",
+   "Puerperium"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g248": {
+  "question": "In Germany, the education of children is above all a task ...",
+  "answers": [
+   "of the State",
+   "of parents",
+   "of grandparents",
+   "of schools"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g249": {
+  "question": "Who is primarily responsible for raising children in Germany?",
+  "answers": [
+   "the state",
+   "the parents",
+   "relatives",
+   "the schools"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g250": {
+  "question": "In Germany, you have the best chances of a well-paid job if you …",
+  "answers": [
+   "are Catholic.",
+   "are well-educated.",
+   "are a woman.",
+   "are a member of a party."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g251": {
+  "question": "If you hit a child in Germany, ...",
+  "answers": [
+   "it's nobody's business",
+   "is it only the family's business",
+   "you can't be punished for it",
+   "you can be punished for it"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g252": {
+  "question": "In Germany ...",
+  "answers": [
+   "you may only be married to one partner at the same time.",
+   "you can have several spouses at the same time.",
+   "you are not allowed to remarry once you have been married.",
+   "a woman may not remarry if her husband has died."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g253": {
+  "question": "Where must you register when you move within Germany?",
+  "answers": [
+   "at the residents' registration office",
+   "at the civil registry office",
+   "at the public order office",
+   "at the trade office"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g254": {
+  "question": "In Germany, married couples are allowed to divorce. Most of the time, they have to comply with the \"year of separation\". What does that mean?",
+  "answers": [
+   "The divorce process takes one year.",
+   "The spouses have been married for one year, then divorce is possible.",
+   "The right of visitation for the children is valid for one year.",
+   "The spouses lead their own lives separately for at least one year. After that, divorce is possible."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g255": {
+  "question": "In case of parenting problems, parents in Germany can get help from the ...",
+  "answers": [
+   "Public order office.",
+   "Supervisory school authority.",
+   "Youth welfare office.",
+   "Public health department."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g256": {
+  "question": "A couple wants to open a restaurant in Germany. What is absolutely necessary for this?",
+  "answers": [
+   "a permit from the police",
+   "a permit from a party",
+   "a permit from the Residents' Registration Office",
+   "a restaurant permit from the competent authority"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g257": {
+  "question": "An adult woman wants to catch up on her Abitur in Germany. She can do that at ...",
+  "answers": [
+   "a university.",
+   "an evening grammar school.",
+   "a Hauptschule.",
+   "a private university."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g258": {
+  "question": "What is the youth welfare office allowed to do in Germany?",
+  "answers": [
+   "It decides which school the child attends.",
+   "It can take a child who is beaten or has to go hungry out of the family.",
+   "It pays the child benefit to the parents.",
+   "It checks whether the child attends a kindergarten."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g259": {
+  "question": "The Vocational Information Centre (BIZ) at the Federal Employment Agency helps with …",
+  "answers": [
+   "pension calculation.",
+   "finding an apprenticeship.",
+   "tax returns.",
+   "health insurance."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g260": {
+  "question": "In Germany, a child at school...",
+  "answers": [
+   "Right to unlimited free time.",
+   "Freedom of choice for all subjects.",
+   "Entitlement to school fees.",
+   "Compulsory attendance."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g261": {
+  "question": "A man wants to catch up on his Abitur in Germany at the age of 30. Where can he do that? At...",
+  "answers": [
+   "a university.",
+   "an evening grammar school.",
+   "a Hauptschule.",
+   "a private university."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g262": {
+  "question": "What does the principle of equal treatment mean in Germany?",
+  "answers": [
+   "No one may be disadvantaged because of a disability, for example.",
+   "You can discriminate against other people if there are sufficient personal reasons for doing so.",
+   "No one is allowed to sue people if they have been disadvantaged.",
+   "It is the law for everyone to donate money to disadvantaged groups every year."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g263": {
+  "question": "In Germany, young people are criminally responsible from age 14. This means young people 14 and older who break criminal law …",
+  "answers": [
+   "are punished.",
+   "are treated like adults.",
+   "share the punishment with their parents.",
+   "are not punished."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g264": {
+  "question": "For which festival do people in Germany wear colorful costumes and masks?",
+  "answers": [
+   "on Shrove Monday",
+   "on May Day",
+   "at the Oktoberfest",
+   "at Pentecost"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g265": {
+  "question": "Where do you have to go first in Germany if you want to get married?",
+  "answers": [
+   "to the Residents' Registration Office",
+   "to the public order office",
+   "to the Employment Agency",
+   "to the registry office"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g266": {
+  "question": "When does the statutory night's rest begin in Germany?",
+  "answers": [
+   "When the sun goes down",
+   "when the neighbors go to sleep",
+   "at 0 o'clock, midnight",
+   "at 10 pm"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g267": {
+  "question": "A young woman in Germany, 22 years old, lives with her boyfriend. The woman's parents don't like this because they don't like the boyfriend. What can parents do?",
+  "answers": [
+   "They must respect the decision of the adult daughter.",
+   "They have the right to bring their daughter back to her parents' home.",
+   "They can go to the police and report the daughter.",
+   "They are looking for another man for their daughter."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g268": {
+  "question": "A young woman wants to get her driver's license. She is afraid of the exam because her mother tongue is not German. Which is correct?",
+  "answers": [
+   "She must live in Germany for at least ten years before she can get her driver's license.",
+   "If she doesn't speak German, she can't have a driver's license.",
+   "She has to get her driver's license in the country where her language is spoken.",
+   "She may be able to take the theory exam in her native language. There are more than ten languages to choose from."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g269": {
+  "question": "In Germany, children from age three until starting school are entitled to …",
+  "answers": [
+   "monthly pocket money.",
+   "a place in a sports club.",
+   "a kindergarten place.",
+   "a vacation pass."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g270": {
+  "question": "The adult education centre in Germany is an institution ...",
+  "answers": [
+   "for religious education.",
+   "only for young people.",
+   "for further education.",
+   "only for pensioners."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g271": {
+  "question": "What is a Christmas custom in Germany?",
+  "answers": [
+   "hide colorful eggs",
+   "decorate a fir tree",
+   "dress up in masks and costumes",
+   "place pumpkins in front of the door"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g272": {
+  "question": "Which way of life is not allowed in Germany?",
+  "answers": [
+   "Husband and wife are divorced and live together with new partners",
+   "Two women live together",
+   "A single father lives with his two children.",
+   "A man is married to two women at the same time"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g273": {
+  "question": "If you have parenting problems in Germany, you go ...",
+  "answers": [
+   "to the doctor",
+   "to the health department",
+   "to the Residents' Registration Office",
+   "to the Youth Welfare Office"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g274": {
+  "question": "In Germany, you have intentionally opened a letter addressed to another person. What did you not pay attention to?",
+  "answers": [
+   "the right to remain silent",
+   "the secrecy of correspondence",
+   "the duty of confidentiality",
+   "freedom of expression"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g277": {
+  "question": "A woman with a two-year-old child applies for a job in Germany. What is an example of discrimination? She does not get the job for the sole reason that she is …",
+  "answers": [
+   "does not speak English.",
+   "has salary expectations that are too high.",
+   "has no experience in this profession.",
+   "a mother."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g278": {
+  "question": "A man in a wheelchair has applied for a position as an accountant. What is an example of discrimination? He does not get the job for the sole reason that he …",
+  "answers": [
+   "uses a wheelchair.",
+   "has no experience.",
+   "has salary expectations that are too high.",
+   "does not speak English."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g280": {
+  "question": "If you want to contest an incorrect tax assessment notice in Germany, you must …",
+  "answers": [
+   "do nothing.",
+   "throw the notice away.",
+   "lodge an objection (Einspruch).",
+   "wait for another notice to arrive."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g281": {
+  "question": "Two friends want to enter a public swimming pool in Germany. Both have dark skin and are refused entry for that reason. Which right is being violated in this situation? The right to …",
+  "answers": [
+   "freedom of opinion",
+   "equal treatment",
+   "freedom of assembly",
+   "freedom of movement"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g282": {
+  "question": "What honorary office do German citizens have to take on if they are asked to do so?",
+  "answers": [
+   "Club trainer",
+   "Poll worker",
+   "Library supervision",
+   "Teacher"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g283": {
+  "question": "What do you do if you receive an incorrect invoice/bill from a German authority?",
+  "answers": [
+   "I leave the invoice aside.",
+   "I lodge a formal objection (Widerspruch) with the authority.",
+   "I send the invoice back to the authority.",
+   "I go to the tax office with the invoice."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g284": {
+  "question": "What you need to be able to do for work will change very quickly in the future. What can be done?",
+  "answers": [
+   "It doesn't matter what you learn.",
+   "Adults have to keep learning even after their training.",
+   "Children learn everything that is important at work at school. After school, you don't have to continue learning.",
+   "Everyone has to stop working earlier because everything is changing."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g285": {
+  "question": "Ms Frost works as a permanent employee in an office. What does she NOT have to pay from her salary?",
+  "answers": [
+   "Income tax (Lohnsteuer)",
+   "Unemployment insurance contributions",
+   "Pension and health insurance contributions",
+   "VAT (Umsatzsteuer / value-added tax)"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g286": {
+  "question": "Which organization in a company helps employees with problems with the employer?",
+  "answers": [
+   "the works council",
+   "the tax auditor",
+   "the operating group",
+   "Operations management"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g287": {
+  "question": "You would like to end your employment relationship with a company in Germany. What do you need to consider?",
+  "answers": [
+   "salary payments",
+   "working hours",
+   "the notice period",
+   "compulsory insurance"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g288": {
+  "question": "What is the basis of Germany's special responsibility toward Israel?",
+  "answers": [
+   "from EU membership",
+   "from the National Socialist crimes against Jews",
+   "from Germany's Basic Law",
+   "from Christian tradition"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g289": {
+  "question": "A man with dark skin applies for a position as a waiter in a restaurant in Germany. What is an example of discrimination? He does not get the job for the sole reason that …",
+  "answers": [
+   "his German language skills are insufficient.",
+   "he has salary expectations that are too high.",
+   "he has dark skin.",
+   "he has no professional experience."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g290": {
+  "question": "You bought a television set in Germany. At home you unpack it, but it does not work. The television is broken. What can you do?",
+  "answers": [
+   "write a complaint notice",
+   "make a complaint / return the television (reklamieren)",
+   "swap the device without asking",
+   "extend the warranty"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g291": {
+  "question": "Why do you have to write down in Germany when filing your tax return whether you belong to a church or not? Because...",
+  "answers": [
+   "there is a church tax that is linked to income and wage tax.",
+   "which is important for statistics in Germany.",
+   "you have to pay more taxes if you don't belong to a church.",
+   "the church is responsible for the tax return."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g292": {
+  "question": "The people in Germany live according to the principle of religious tolerance. What does that mean?",
+  "answers": [
+   "No mosques may be built.",
+   "All people believe in God.",
+   "Everyone can believe what they want.",
+   "The state decides which God people believe in."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g293": {
+  "question": "What is an Easter custom in Germany?",
+  "answers": [
+   "Putting pumpkins in front of the door",
+   "to decorate a Christmas tree",
+   "Paint eggs",
+   "Shoot missiles into the air"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g294": {
+  "question": "Pentecost (Pfingsten) is a …",
+  "answers": [
+   "Christian holiday.",
+   "German day of remembrance.",
+   "international day of mourning.",
+   "Bavarian custom."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g295": {
+  "question": "Which religion has shaped European and German culture?",
+  "answers": [
+   "Hinduism",
+   "Christianity",
+   "Buddhism",
+   "Islam"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g296": {
+  "question": "In Germany, the last four weeks before Christmas are called …",
+  "answers": [
+   "the Day of Repentance and Prayer.",
+   "the Harvest Festival.",
+   "Advent.",
+   "All Saints' Day."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "g297": {
+  "question": "From which country did the most migrants come to Germany?",
+  "answers": [
+   "Italy",
+   "Poland",
+   "Morocco",
+   "Turkey"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g298": {
+  "question": "In the GDR, it was mainly migrants from ...",
+  "answers": [
+   "Vietnam, Poland, Mozambique.",
+   "France, Romania, Somalia.",
+   "Chile, Hungary, Zimbabwe.",
+   "North Korea, Mexico, Egypt."
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "g300": {
+  "question": "From which country did the first guest workers come to Germany?",
+  "answers": [
+   "Italy",
+   "Spain",
+   "Portugal",
+   "Turkey"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "BW-1": {
+  "question": "Which coat of arms belongs to Baden-Württemberg?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BW-2": {
+  "question": "Which of these is a district (Landkreis) in Baden-Württemberg?",
+  "answers": [
+   "Mecklenburg Lake District",
+   "Neckar-Odenwald-Kreis",
+   "North Frisia",
+   "Altötting"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BW-3": {
+  "question": "For how many years is the state parliament in Baden-Württemberg elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BW-4": {
+  "question": "From what age can people vote in local elections in Baden-Württemberg?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BW-5": {
+  "question": "What colors does the state flag of Baden-Württemberg have?",
+  "answers": [
+   "blue-white-red",
+   "black-gold",
+   "white-blue",
+   "green-white-red"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BW-6": {
+  "question": "Where can you get information about political topics in Baden-Württemberg?",
+  "answers": [
+   "at the municipal public order office",
+   "at the Consumer Advice Centre",
+   "at the State Agency for Civic Education",
+   "at the churches"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BW-7": {
+  "question": "The state capital of Baden-Württemberg is called …",
+  "answers": [
+   "Heidelberg.",
+   "Stuttgart.",
+   "Karlsruhe.",
+   "Mannheim."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BW-8": {
+  "question": "Which state is Baden-Württemberg?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "BW-9": {
+  "question": "What is the head of government in Baden-Württemberg called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BW-10": {
+  "question": "Which minister does Baden-Württemberg NOT have?",
+  "answers": [
+   "Minister of Finance",
+   "Minister of Justice",
+   "Minister of the Interior",
+   "Minister of Foreign Affairs"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BY-1": {
+  "question": "Which coat of arms belongs to Bavaria (Bayern)?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BY-2": {
+  "question": "Which of these is a district (Landkreis) in Bavaria (Bayern)?",
+  "answers": [
+   "Prignitz",
+   "Rhein-Sieg-Kreis",
+   "North Frisia",
+   "Altötting"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BY-3": {
+  "question": "For how many years is the state parliament in Bavaria (Bayern) elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BY-4": {
+  "question": "From what age can people vote in local elections in Bavaria (Bayern)?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BY-5": {
+  "question": "What colors does the state flag of Bavaria (Bayern) have?",
+  "answers": [
+   "blue-white-red",
+   "white-blue",
+   "green-white-red",
+   "black-yellow"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BY-6": {
+  "question": "Where can you get information about political topics in Bavaria (Bayern)?",
+  "answers": [
+   "at the municipal public order office",
+   "at the State Agency for Civic Education",
+   "at the Consumer Advice Centre",
+   "at the churches"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BY-7": {
+  "question": "The state capital of Bavaria (Bayern) is called …",
+  "answers": [
+   "Ingolstadt.",
+   "Regensburg.",
+   "Nuremberg.",
+   "Munich."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BY-8": {
+  "question": "Which state is Bavaria?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "BY-9": {
+  "question": "What is the head of government in Bavaria (Bayern) called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BY-10": {
+  "question": "Which minister does Bavaria (Bayern) NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BE-1": {
+  "question": "Which coat of arms belongs to Berlin?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BE-2": {
+  "question": "Which of these is a district (Bezirk) in Berlin?",
+  "answers": [
+   "Altona",
+   "Prignitz",
+   "Pankow",
+   "Mecklenburg Lake District"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BE-3": {
+  "question": "For how many years is the state parliament in Berlin elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BE-4": {
+  "question": "From what age can people vote in local elections in Berlin?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BE-5": {
+  "question": "What colors does the state flag of Berlin have?",
+  "answers": [
+   "blue-white-red",
+   "white-red",
+   "green-white-red",
+   "black-gold"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BE-6": {
+  "question": "Where can you get information about political topics in Berlin?",
+  "answers": [
+   "at the municipal public order office",
+   "at the churches",
+   "at the Consumer Advice Centre",
+   "at the State Agency for Civic Education"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BE-7": {
+  "question": "Which federal state is a city-state?",
+  "answers": [
+   "Berlin",
+   "Saarland",
+   "Brandenburg",
+   "Hesse"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BE-8": {
+  "question": "Which state is Berlin?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "BB-1": {
+  "question": "Which coat of arms belongs to Brandenburg?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BB-2": {
+  "question": "Which of these is a district (Landkreis) in Brandenburg?",
+  "answers": [
+   "Prignitz",
+   "Rhein-Sieg-Kreis",
+   "Vogtlandkreis",
+   "Amberg-Sulzbach"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BB-3": {
+  "question": "For how many years is the state parliament in Brandenburg elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BB-4": {
+  "question": "From what age can people vote in local elections in Brandenburg?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BB-5": {
+  "question": "What colors does the state flag of Brandenburg have?",
+  "answers": [
+   "blue-white-red",
+   "red-white",
+   "green-white-red",
+   "black-yellow"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BB-6": {
+  "question": "Where can you get information about political topics in Brandenburg?",
+  "answers": [
+   "at the churches",
+   "at the municipal public order office",
+   "at the State Agency for Civic Education",
+   "at the Consumer Advice Centre"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BB-7": {
+  "question": "The state capital of Brandenburg is called …",
+  "answers": [
+   "Potsdam.",
+   "Cottbus.",
+   "Brandenburg (city).",
+   "Frankfurt (Oder)."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BB-8": {
+  "question": "Which state is Brandenburg?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "BB-9": {
+  "question": "What is the head of government in Brandenburg called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "BB-10": {
+  "question": "Which minister does Brandenburg NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HB-1": {
+  "question": "Which coat of arms belongs to the Free Hanseatic City of Bremen?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "HB-2": {
+  "question": "Which is a district of Bremen?",
+  "answers": [
+   "Altona",
+   "Hemelingen",
+   "Pankow",
+   "Babelsberg"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "HB-3": {
+  "question": "For how many years is the state parliament in Bremen elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HB-4": {
+  "question": "From what age can you vote in the elections for the state parliament in Bremen?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "HB-5": {
+  "question": "What colors does the state flag of Bremen have?",
+  "answers": [
+   "blue-white-red",
+   "red-white",
+   "green-white-red",
+   "black-gold"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HB-6": {
+  "question": "Where can you get information about political topics in Bremen?",
+  "answers": [
+   "at the municipal public order office",
+   "at the State Agency for Civic Education",
+   "at the churches",
+   "at the Consumer Advice Centre"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HB-7": {
+  "question": "What is a German city-state?",
+  "answers": [
+   "Bremen",
+   "Munich",
+   "Frankfurt",
+   "Erfurt"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "HB-8": {
+  "question": "Which federal state is Bremen?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "HB-9": {
+  "question": "What is the head of government in Bremen called?",
+  "answers": [
+   "Minister-President",
+   "First Mayor",
+   "President of the Senate",
+   "Governing Mayor"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HB-10": {
+  "question": "Which Senator does Bremen NOT have?",
+  "answers": [
+   "Senator for External Affairs",
+   "Finance Senator",
+   "Justice Senator",
+   "Interior Senator"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HH-1": {
+  "question": "Which coat of arms belongs to the Free and Hanseatic City of Hamburg?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "HH-2": {
+  "question": "Which of these is a district (Bezirk) in Hamburg?",
+  "answers": [
+   "Altona",
+   "Hemelingen",
+   "Pankow",
+   "Mecklenburg Lake District"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HH-3": {
+  "question": "For how many years is the state parliament in Hamburg elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HH-4": {
+  "question": "From what age can people vote in local elections in Hamburg?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HH-5": {
+  "question": "What colors does the state flag of Hamburg have?",
+  "answers": [
+   "blue-white-red",
+   "white-red",
+   "green-white-red",
+   "black-yellow"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HH-6": {
+  "question": "Where can you get information about political topics in Hamburg?",
+  "answers": [
+   "at the municipal public order office",
+   "at the Consumer Advice Centre",
+   "at the churches",
+   "at the State Agency for Civic Education"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HH-7": {
+  "question": "Which federal state is a city-state?",
+  "answers": [
+   "Hamburg",
+   "Saxony",
+   "Bavaria",
+   "Thuringia"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HH-8": {
+  "question": "Which state is Hamburg?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "HH-9": {
+  "question": "What is the head of government in Hamburg called?",
+  "answers": [
+   "Minister-President",
+   "First Mayor",
+   "Governing Senator",
+   "Lord Mayor"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HH-10": {
+  "question": "Which Senator does Hamburg NOT have?",
+  "answers": [
+   "Justice Senator",
+   "Senator for External Affairs",
+   "Finance Senator",
+   "Interior Senator"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HE-1": {
+  "question": "Which coat of arms belongs to Hessen (Hesse)?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HE-2": {
+  "question": "Which of these is a district (Landkreis) in Hesse?",
+  "answers": [
+   "Ammerland",
+   "Altötting",
+   "Prignitz",
+   "Main-Taunus-Kreis"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HE-3": {
+  "question": "For how many years is the state parliament (Landtag) in Hesse elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HE-4": {
+  "question": "From what age can people vote in local (municipal) elections in Hesse?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HE-5": {
+  "question": "What colors does the state flag of Hesse have?",
+  "answers": [
+   "blue-white-red",
+   "red-white",
+   "black-gold",
+   "green-white-red"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HE-6": {
+  "question": "Where can you get information about political topics in Hesse?",
+  "answers": [
+   "at the State Agency for Civic Education",
+   "at the Consumer Advice Centre",
+   "at the municipal public order office",
+   "at the churches"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HE-7": {
+  "question": "The state capital of Hesse is called …",
+  "answers": [
+   "Kassel.",
+   "Darmstadt.",
+   "Frankfurt.",
+   "Wiesbaden."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "HE-8": {
+  "question": "Which state is Hesse?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "MV-1": {
+  "question": "Which coat of arms belongs to Mecklenburg-Western Pomerania?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "MV-2": {
+  "question": "Which of these is a district (Landkreis) in Mecklenburg-Western Pomerania?",
+  "answers": [
+   "Prignitz",
+   "Mecklenburg Lake District",
+   "Vogtlandkreis",
+   "Rhein-Sieg-Kreis"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "MV-3": {
+  "question": "For how many years is the state parliament in Mecklenburg-Western Pomerania elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "MV-4": {
+  "question": "From what age can people vote in local elections in Mecklenburg-Western Pomerania?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "MV-5": {
+  "question": "What colors does the state flag of Mecklenburg-Western Pomerania have?",
+  "answers": [
+   "black-red-gold",
+   "blue-white-yellow-red",
+   "green-white-red",
+   "black-yellow"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "MV-6": {
+  "question": "Where can you get information about political topics in Mecklenburg-Western Pomerania?",
+  "answers": [
+   "at the State Agency for Civic Education",
+   "at the churches",
+   "at the municipal public order office",
+   "at the Consumer Advice Centre"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "MV-7": {
+  "question": "The state capital of Mecklenburg-Western Pomerania is called …",
+  "answers": [
+   "Greifswald.",
+   "Schwerin.",
+   "Rostock.",
+   "Wismar."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "MV-8": {
+  "question": "Which state is Mecklenburg-Western Pomerania?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "MV-9": {
+  "question": "What is the head of government in Mecklenburg-Western Pomerania called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "MV-10": {
+  "question": "Which minister does Mecklenburg-Western Pomerania NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NI-1": {
+  "question": "Which coat of arms belongs to Lower Saxony?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NI-2": {
+  "question": "Which of these is a district (Landkreis) in Lower Saxony?",
+  "answers": [
+   "Ammerland",
+   "Rhein-Sieg-Kreis",
+   "North Frisia",
+   "Vogtlandkreis"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NI-3": {
+  "question": "For how many years is the state parliament in Lower Saxony elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NI-4": {
+  "question": "From what age can people vote in local elections in Lower Saxony?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NI-5": {
+  "question": "What colors does the state flag of Lower Saxony have?",
+  "answers": [
+   "white-blue",
+   "black-red-gold",
+   "black-yellow",
+   "blue-white-red"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "NI-6": {
+  "question": "Where can you get information about political topics in Lower Saxony?",
+  "answers": [
+   "at the State Agency for Civic Education",
+   "at the municipal public order office",
+   "at the Consumer Advice Centre",
+   "at the churches"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NI-7": {
+  "question": "The state capital of Lower Saxony is called …",
+  "answers": [
+   "Hanover.",
+   "Brunswick.",
+   "Wolfsburg.",
+   "Osnabrück."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NI-8": {
+  "question": "Which state is Lower Saxony?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "NI-9": {
+  "question": "What is the head of government in Lower Saxony called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NI-10": {
+  "question": "Which minister does Lower Saxony NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NW-1": {
+  "question": "Which coat of arms belongs to North Rhine-Westphalia?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NW-2": {
+  "question": "Which of these is a district (Landkreis) in North Rhine-Westphalia?",
+  "answers": [
+   "Ammerland",
+   "Rhein-Sieg-Kreis",
+   "North Frisia",
+   "Vogtlandkreis"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NW-3": {
+  "question": "For how many years is the state parliament in North Rhine-Westphalia elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NW-4": {
+  "question": "From what age can people vote in local elections in North Rhine-Westphalia?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NW-5": {
+  "question": "What colors does the state flag of North Rhine-Westphalia have?",
+  "answers": [
+   "red-white",
+   "green-white-red",
+   "black-gold",
+   "blue-white-red"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NW-6": {
+  "question": "Where can you get information about political topics in North Rhine-Westphalia?",
+  "answers": [
+   "at the churches",
+   "at the municipal public order office",
+   "at the Consumer Advice Centre",
+   "at the State Agency for Civic Education"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NW-7": {
+  "question": "The state capital of North Rhine-Westphalia is called …",
+  "answers": [
+   "Cologne.",
+   "Bonn.",
+   "Düsseldorf.",
+   "Dortmund."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NW-8": {
+  "question": "Which state is North Rhine-Westphalia?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "NW-9": {
+  "question": "What is the head of government in North Rhine-Westphalia called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "NW-10": {
+  "question": "Which minister does North Rhine-Westphalia NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "RP-1": {
+  "question": "Which coat of arms belongs to Rhineland-Palatinate?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "RP-2": {
+  "question": "Which of these is a district (Landkreis) in Rhineland-Palatinate?",
+  "answers": [
+   "Westerwaldkreis",
+   "Altötting",
+   "Emsland",
+   "Prignitz"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "RP-3": {
+  "question": "For how many years is the state parliament in Rhineland-Palatinate elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "RP-4": {
+  "question": "From what age can people vote in local elections in Rhineland-Palatinate?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "RP-5": {
+  "question": "What colors does the state flag of Rhineland-Palatinate have?",
+  "answers": [
+   "white-red",
+   "black-red-gold",
+   "black-yellow",
+   "green-white-red"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "RP-6": {
+  "question": "Where can you get information about political topics in Rhineland-Palatinate?",
+  "answers": [
+   "at the churches",
+   "at the Consumer Advice Centre",
+   "at the municipal public order office",
+   "at the State Agency for Civic Education"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "RP-7": {
+  "question": "The state capital of Rhineland-Palatinate is called …",
+  "answers": [
+   "Mainz.",
+   "Kaiserslautern.",
+   "Ludwigshafen.",
+   "Koblenz."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "RP-8": {
+  "question": "Which state is Rhineland-Palatinate?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "RP-9": {
+  "question": "What is the head of government in Rhineland-Palatinate called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "RP-10": {
+  "question": "Which minister does Rhineland-Palatinate NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SL-1": {
+  "question": "Which coat of arms belongs to Saarland?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SL-2": {
+  "question": "Which of these is a district (Landkreis) in Saarland?",
+  "answers": [
+   "Mecklenburg Lake District",
+   "Altötting",
+   "Neunkirchen",
+   "Rhein-Sieg-Kreis"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SL-3": {
+  "question": "For how many years is the state parliament in Saarland elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SL-4": {
+  "question": "From what age can people vote in local elections in Saarland?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SL-5": {
+  "question": "What colors does the state flag of Saarland have?",
+  "answers": [
+   "white-blue",
+   "black-red-gold",
+   "black-yellow",
+   "green-white-red"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SL-6": {
+  "question": "Where can you get information about political topics in Saarland?",
+  "answers": [
+   "at the churches",
+   "at the State Agency for Civic Education",
+   "at the Consumer Advice Centre",
+   "at the municipal public order office"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SL-7": {
+  "question": "The state capital of Saarland is called …",
+  "answers": [
+   "Neunkirchen.",
+   "Homburg.",
+   "Saarbrücken.",
+   "Völklingen."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SL-8": {
+  "question": "Which federal state is Saarland?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "SL-10": {
+  "question": "Which minister does Saarland NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SN-1": {
+  "question": "Which coat of arms belongs to the Free State of Saxony?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "SN-2": {
+  "question": "Which of these is a district (Landkreis) in Saxony (Sachsen)?",
+  "answers": [
+   "Vogtlandkreis",
+   "Altötting",
+   "Uckermark",
+   "North Frisia"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SN-3": {
+  "question": "For how many years is the state parliament in Saxony (Sachsen) elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SN-4": {
+  "question": "From what age can people vote in local elections in Saxony (Sachsen)?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SN-5": {
+  "question": "What colors does the state flag of Saxony (Sachsen) have?",
+  "answers": [
+   "blue-white-red",
+   "white-green",
+   "green-white-red",
+   "black-yellow"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SN-6": {
+  "question": "Where can you get information about political topics in Saxony (Sachsen)?",
+  "answers": [
+   "at the State Agency for Civic Education",
+   "at the municipal public order office",
+   "at the churches",
+   "at the Consumer Advice Centre"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SN-7": {
+  "question": "The state capital of Saxony is called ...",
+  "answers": [
+   "Leipzig",
+   "Dresden",
+   "Chemnitz",
+   "Zwickau"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "SN-8": {
+  "question": "Which federal state is Saxony?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "SN-9": {
+  "question": "What is the head of government in Saxony (Sachsen) called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SN-10": {
+  "question": "Which minister does Saxony (Sachsen) NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "ST-1": {
+  "question": "Which coat of arms belongs to Saxony-Anhalt?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "ST-2": {
+  "question": "Which of these is a district (Landkreis) in Saxony-Anhalt?",
+  "answers": [
+   "Ammerland",
+   "Altötting",
+   "Uckermark",
+   "Börde"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "ST-3": {
+  "question": "For how many years is the state parliament in Saxony-Anhalt elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "ST-4": {
+  "question": "From what age can people vote in local elections in Saxony-Anhalt?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "ST-5": {
+  "question": "What colors does the state flag of Saxony-Anhalt have?",
+  "answers": [
+   "blue-white-red",
+   "yellow-black",
+   "green-white-red",
+   "white-red"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "ST-6": {
+  "question": "Where can you get information about political topics in Saxony-Anhalt?",
+  "answers": [
+   "at the churches",
+   "at the State Agency for Civic Education",
+   "at the municipal public order office",
+   "at the Consumer Advice Centre"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "ST-7": {
+  "question": "The state capital of Saxony-Anhalt is called …",
+  "answers": [
+   "Halle.",
+   "Dessau.",
+   "Magdeburg.",
+   "Wittenberg."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "ST-8": {
+  "question": "Which federal state is Saxony-Anhalt?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "ST-9": {
+  "question": "What is the head of government in Saxony-Anhalt called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "ST-10": {
+  "question": "Which minister does Saxony-Anhalt NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SH-1": {
+  "question": "Which coat of arms belongs to Schleswig-Holstein?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SH-2": {
+  "question": "Which of these is a district (Landkreis) in Schleswig-Holstein?",
+  "answers": [
+   "Ammerland",
+   "Mecklenburg Lake District",
+   "North Frisia",
+   "Rhein-Sieg-Kreis"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SH-3": {
+  "question": "For how many years is the state parliament in Schleswig-Holstein elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SH-4": {
+  "question": "From what age can people vote in local elections in Schleswig-Holstein?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SH-5": {
+  "question": "What colors does the state flag of Schleswig-Holstein have?",
+  "answers": [
+   "white-blue",
+   "blue-white-red",
+   "white-red",
+   "green-white-red"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SH-6": {
+  "question": "Where can you get information about political topics in Schleswig-Holstein?",
+  "answers": [
+   "at the Consumer Advice Centre",
+   "at the municipal public order office",
+   "at the State Commissioner for Civic Education",
+   "at the churches"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SH-7": {
+  "question": "The state capital of Schleswig-Holstein is called …",
+  "answers": [
+   "Husum.",
+   "Flensburg.",
+   "Lübeck.",
+   "Kiel."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SH-8": {
+  "question": "Which federal state is Schleswig-Holstein?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "SH-9": {
+  "question": "What is the head of government in Schleswig-Holstein called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "SH-10": {
+  "question": "Which minister does Schleswig-Holstein NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "TH-1": {
+  "question": "Which coat of arms belongs to the Free State of Thuringia?",
+  "answers": [
+   "Image 1",
+   "Image 2",
+   "Image 3",
+   "Image 4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "TH-2": {
+  "question": "Which of these is a district (Landkreis) in Thuringia (Thüringen)?",
+  "answers": [
+   "Ammerland",
+   "Altötting",
+   "North Frisia",
+   "Wartburgkreis"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "TH-3": {
+  "question": "For how many years is the state parliament in Thuringia (Thüringen) elected?",
+  "answers": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "TH-4": {
+  "question": "From what age can people vote in local elections in Thuringia (Thüringen)?",
+  "answers": [
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "TH-5": {
+  "question": "What colors does the state flag of Thuringia (Thüringen) have?",
+  "answers": [
+   "blue-white-red",
+   "white-red",
+   "green-white-red",
+   "black-gold"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "TH-6": {
+  "question": "Where can you get information about political topics in Thuringia (Thüringen)?",
+  "answers": [
+   "at the churches",
+   "at the Consumer Advice Centre",
+   "at the State Agency for Civic Education",
+   "at the municipal public order office"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "TH-7": {
+  "question": "The state capital of Thuringia (Thüringen) is called …",
+  "answers": [
+   "Eisenach.",
+   "Erfurt.",
+   "Gera.",
+   "Jena."
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "TH-8": {
+  "question": "Which state is Thuringia?",
+  "answers": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "source": "leben-in-deutschland/leben-in-deutschland-app (MIT)"
+ },
+ "TH-9": {
+  "question": "What is the head of government in Thuringia (Thüringen) called?",
+  "answers": [
+   "First Minister",
+   "Prime Minister",
+   "Mayor",
+   "Minister-President"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ },
+ "TH-10": {
+  "question": "Which minister does Thuringia (Thüringen) NOT have?",
+  "answers": [
+   "Minister of Justice",
+   "Minister of Foreign Affairs",
+   "Minister of Finance",
+   "Minister of the Interior"
+  ],
+  "source": "abdullahbutt/leben-in-deutschland-test (MIT)"
+ }
+}
