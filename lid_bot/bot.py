@@ -343,20 +343,55 @@ async def on_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         await cq.answer("Already answered.")
         return
     q = cat(ctx).by_id(s.question_ids[pos])
+    ok = choice == q.correct
+    # Acknowledge the tap first, so the button never keeps spinning, and keep going if
+    # saving or editing fails: the next question must always be sent.
+    await _safe(cq.answer(None if s.is_exam else "✅ Richtig!" if ok else "❌ Falsch"),
+                "answering the button")
     if s.is_exam:
-        await cq.answer()
-        await cq.edit_message_text(exam_answered(q, s, pos, choice), parse_mode=HTML)
+        await _safe(cq.edit_message_text(exam_answered(q, s, pos, choice), parse_mode=HTML),
+                    "showing the exam answer")
     else:
-        ok = choice == q.correct
         now = time.time()
-        card = db(ctx).record(user_id, q.id, ok, now)
-        await cq.answer("✅ Richtig!" if ok else "❌ Falsch")
-        await cq.edit_message_text(learn_feedback(q, s, pos, choice, card, now),
-                                   parse_mode=HTML)
+        card = None
+        try:
+            card = db(ctx).record(user_id, q.id, ok, now)
+        except Exception:
+            log.exception("could not save the answer to %s for user %s", q.id, user_id)
+        await _safe(cq.edit_message_text(learn_feedback(q, s, pos, choice, card, now),
+                                         parse_mode=HTML),
+                    f"showing feedback for {q.id} (choice {choice}, correct {q.correct})")
     if s.finished:
         await finish(ctx, user_id, chat_id)
     else:
         await ask(ctx, chat_id, s)
+
+
+async def _safe(call, what: str) -> bool:
+    """Await a Bot API call; log a failure instead of stopping the handler."""
+    try:
+        await call
+        return True
+    except Exception:
+        log.exception("failed: %s", what)
+        return False
+
+
+async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Log every unhandled error with its traceback and tell the user something went wrong."""
+    log.error("error while handling an update", exc_info=ctx.error)
+    if not isinstance(update, Update):
+        return
+    err = f"{type(ctx.error).__name__}: {ctx.error}"[:300]
+    if update.callback_query:
+        await _safe(update.callback_query.answer("⚠️ Something went wrong"), "error toast")
+    if update.effective_chat:
+        await _safe(ctx.bot.send_message(
+            update.effective_chat.id,
+            f"⚠️ Something went wrong. Please tell the bot's owner:\n<code>{escape(err)}</code>\n"
+            "/learn or /exam starts again.",
+            parse_mode=HTML,
+        ), "error message")
 
 
 async def on_stop_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
@@ -483,6 +518,7 @@ def build_app(token: str, catalog_path: Path | None = None, db_path: str = "lid_
     app.add_handler(CallbackQueryHandler(on_answer, pattern=r"^a:"))
     app.add_handler(CallbackQueryHandler(on_stop_button, pattern=r"^x:"))
     app.add_handler(CallbackQueryHandler(on_old_button))
+    app.add_error_handler(on_error)
     return app
 
 

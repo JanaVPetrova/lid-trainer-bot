@@ -4,6 +4,7 @@ No network: every Bot API call goes to FakeRequest, which records it and
 answers like Telegram would.
 """
 
+import asyncio
 import itertools
 from html import escape
 import json
@@ -24,6 +25,8 @@ class FakeRequest(BaseRequest):
     def __init__(self):
         self.calls: list[tuple[str, dict]] = []
         self._ids = itertools.count(100)
+        self.fail: set[str] = set()   # methods that answer like Telegram's 400 Bad Request
+        self.fail_once: set[str] = set()   # the same, for the next call only (not recorded)
 
     async def initialize(self):
         pass
@@ -39,6 +42,14 @@ class FakeRequest(BaseRequest):
         name = url.rsplit("/", 1)[-1]
         params = dict(request_data.parameters) if request_data else {}
         self.calls.append((name, params))
+        if name in self.fail_once:
+            self.fail_once.discard(name)
+            name in self.fail or self.calls.pop()
+            return 400, json.dumps({"ok": False, "error_code": 400,
+                                    "description": "Bad Request: test failure"}).encode()
+        if name in self.fail:
+            return 400, json.dumps({"ok": False, "error_code": 400,
+                                    "description": "Bad Request: test failure"}).encode()
         if name == "getMe":
             result = BOT
         elif name in ("sendMessage", "sendPhoto", "editMessageText", "editMessageReplyMarkup"):
@@ -211,6 +222,47 @@ async def test_mistakes_come_back_in_the_next_round(bot):
         nxt = app.user_data[42]["session"]
         assert q.id in nxt.question_ids and q1.id not in nxt.question_ids
     assert "1 to repeat" in req.sent()[-2]["text"]
+
+
+async def test_failed_feedback_edit_still_sends_the_next_question(bot):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/learn"))
+    s = app.user_data[42]["session"]
+    q = app.bot_data["catalog"].by_id(s.question_ids[0])
+    req.fail.add("editMessageText")
+    await send(press(f"a:{s.sid}:0:{(q.correct + 1) % 4}"))
+    toasts = [p["text"] for n, p in req.calls if n == "answerCallbackQuery"]
+    assert toasts[-1] == "❌ Falsch"                       # the button stops spinning
+    assert "2/33" in questions(req)[-1]["text"]           # and the round goes on
+
+
+async def test_failed_save_still_sends_the_next_question(bot, monkeypatch):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/learn"))
+    s = app.user_data[42]["session"]
+    q = app.bot_data["catalog"].by_id(s.question_ids[0])
+
+    def broken(*a, **k):
+        raise RuntimeError("disk full")
+    monkeypatch.setattr(app.bot_data["storage"], "record", broken)
+    await send(press(f"a:{s.sid}:0:{(q.correct + 1) % 4}"))
+    assert "❌ <b>Falsch.</b>" in req.sent("editMessageText")[-1]["text"]
+    assert "2/33" in questions(req)[-1]["text"]
+
+
+async def test_unexpected_error_is_shown_to_the_user(bot):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/learn"))
+    s = app.user_data[42]["session"]
+    q = app.bot_data["catalog"].by_id(s.question_ids[0])
+    req.fail_once.add("sendMessage")                       # the next question cannot be sent
+    await send(press(f"a:{s.sid}:0:{q.correct}"))
+    await asyncio.sleep(0.05)                              # error handlers may run as tasks
+    assert "Something went wrong" in req.sent()[-1]["text"]
+    assert "Test failure" in req.sent()[-1]["text"]
 
 
 async def test_stop_button_ends_learn_round(bot):
