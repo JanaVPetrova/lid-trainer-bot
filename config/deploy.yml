@@ -1,0 +1,33 @@
+# Kamal deploy config for the LiD trainer bot.
+# The bot uses Telegram long polling: it opens no port, so it needs no proxy or domain.
+service: lid-trainer-bot
+image: janavpetrova/lid-trainer-bot
+
+servers:
+  bot:                  # not "web", so Kamal runs no proxy for it
+    hosts:
+      - <%= ENV.fetch("DROPLET_IP") %>
+
+primary_role: bot
+
+registry:
+  server: ghcr.io
+  username: JanaVPetrova
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+builder:
+  arch: amd64           # DigitalOcean droplets are x86
+
+env:
+  clear:
+    DEFAULT_STATE: BE
+  secret:
+    - TELEGRAM_BOT_TOKEN
+
+# SQLite progress and saved mock exams; survives redeploys.
+volumes:
+  - "lid-trainer-bot-data:/data"
+
+# Old and new container overlap this long on deploy (both poll Telegram), so keep it short.
+readiness_delay: 5

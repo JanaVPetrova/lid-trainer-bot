@@ -64,6 +64,27 @@ State codes: `BW` Baden-Württemberg, `BY` Bayern, `BE` Berlin, `BB` Brandenburg
 `NI` Niedersachsen, `NW` Nordrhein-Westfalen, `RP` Rheinland-Pfalz, `SL` Saarland,
 `SN` Sachsen, `ST` Sachsen-Anhalt, `SH` Schleswig-Holstein, `TH` Thüringen.
 
+## Deploy (Kamal + GitHub Actions)
+
+Every push to `main` runs the tests and then deploys to a server with
+[Kamal](https://kamal-deploy.org) (`.github/workflows/deploy.yml`). The image
+goes to ghcr.io. The bot needs no open port or domain, only SSH to the server.
+
+Add these repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Value |
+|---|---|
+| `DROPLET_IP` | The server's IP address |
+| `SSH_PRIVATE_KEY` | Private key whose public key is in the server's `/root/.ssh/authorized_keys` |
+| `TELEGRAM_BOT_TOKEN` | The token from @BotFather |
+
+The workflow's built-in `GITHUB_TOKEN` pushes and pulls the image. To deploy
+from your own machine instead, export `DROPLET_IP`, `TELEGRAM_BOT_TOKEN` and
+`KAMAL_REGISTRY_PASSWORD` (a classic GitHub token with `write:packages`), then
+run `kamal setup` the first time and `kamal deploy` after that.
+
+Progress is kept in the Docker volume `lid-trainer-bot-data` on the server.
+
 ## Where the questions come from
 
 `data/questions.json` and `data/images/` are generated from the BAMF PDF
