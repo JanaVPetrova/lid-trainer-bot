@@ -28,9 +28,9 @@ A Telegram bot for practising the German **„Leben in Deutschland“** test and
 |---|---|
 | `/start` | Shows the catalogue date and question count, and asks for your state |
 | `/state` | Changes your federal state |
-| `/learn` | A round of 33 random questions, German + English, with the answer after each one and statistics at the end. The ⏹ Stop button under each question ends the round early |
+| `/learn` | A round of 33 questions, German + English. Tap the number buttons 1–4 to answer and see the right answer after each one, with statistics at the end. The ⏹ Stop button under each question ends the round early |
 | `/review` | A round of up to 33 due questions, weakest first: your mistakes and the questions to repeat today |
-| `/exam` | Timed mock exam: 33 questions in German only, 60 minutes, reminder at 10 minutes left, results at the end |
+| `/exam` | Timed mock exam: 33 questions in German only, 60 minutes, reminder at 10 minutes left, results at the end. Number buttons and ⏹ Stop, as in /learn |
 | `/stop` | Ends the current round or mock exam and shows the statistics |
 | `/stats` | Learned / still learning / not seen / due, and mock exam results |
 | `/testcenter` | Link to the official BAMF Online-Testcenter (German only) |

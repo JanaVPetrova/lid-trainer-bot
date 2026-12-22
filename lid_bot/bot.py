@@ -20,9 +20,8 @@ from telegram.ext import (
 )
 
 from . import catalog as catalog_mod
-from .catalog import DATA_DIR, STATES, Catalog, Question
+from .catalog import DATA_DIR, STATES, Catalog
 from .render import (
-    button_label,
     exam_answered,
     exam_question,
     learn_feedback,
@@ -84,14 +83,13 @@ def state_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(rows)
 
 
-def answer_keyboard(q: Question, s: Session, with_stop: bool) -> InlineKeyboardMarkup:
-    """One button per answer (German, PDF order), plus a Stop button in learn rounds."""
-    rows = [[InlineKeyboardButton(button_label(i, text),
-                                  callback_data=f"a:{s.sid}:{s.position}:{i}")]
-            for i, text in enumerate(q.de.answers)]
-    if with_stop:
-        rows.append([InlineKeyboardButton("⏹ Stop", callback_data=f"x:{s.sid}")])
-    return InlineKeyboardMarkup(rows)
+def answer_keyboard(s: Session) -> InlineKeyboardMarkup:
+    """Number buttons 1-4 for the answers listed in the message, and a Stop button."""
+    return InlineKeyboardMarkup([
+        [InlineKeyboardButton(str(i + 1), callback_data=f"a:{s.sid}:{s.position}:{i}")
+         for i in range(4)],
+        [InlineKeyboardButton("⏹ Stop", callback_data=f"x:{s.sid}")],
+    ])
 
 
 def current(ctx: ContextTypes.DEFAULT_TYPE) -> Session | None:
@@ -306,7 +304,7 @@ async def cmd_exam(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         f"{EXAM_SECONDS // 60} Minuten. German only, as in the real test; "
         "results at the end.\n"
         f"Pass: {PASS_NATURALISATION} correct for the Einbürgerungstest, "
-        f"{PASS_ORIENTATION} for the Leben-in-Deutschland certificate. /stop ends it.",
+        f"{PASS_ORIENTATION} for the Leben-in-Deutschland certificate. ⏹ Stop ends it.",
         parse_mode=HTML,
     )
     await ask(ctx, update.effective_chat.id, s)
@@ -323,7 +321,7 @@ async def ask(ctx: ContextTypes.DEFAULT_TYPE, chat_id: int, s: Session) -> None:
     else:
         text = learn_question(q, s, *s.correct_so_far(cat(ctx)))
     await ctx.bot.send_message(chat_id, text, parse_mode=HTML,
-                               reply_markup=answer_keyboard(q, s, with_stop=not s.is_exam))
+                               reply_markup=answer_keyboard(s))
 
 
 async def on_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:

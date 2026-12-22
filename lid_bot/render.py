@@ -16,18 +16,7 @@ from .session import (
 )
 
 KEYCAPS = ("1️⃣", "2️⃣", "3️⃣", "4️⃣")
-BUTTON_MAX = 40   # longer answers are cut on the button and listed in full in the message
 INDENT = "      "
-
-
-def button_label(index: int, text: str) -> str:
-    if len(text) > BUTTON_MAX:
-        text = text[: BUTTON_MAX - 1].rstrip() + "…"
-    return f"{KEYCAPS[index]} {text}"
-
-
-def has_long_answers(q: Question) -> bool:
-    return any(len(a) > BUTTON_MAX for a in q.de.answers)
 
 
 def _label(q: Question) -> str:
@@ -50,6 +39,8 @@ def _answers(q: Question, english: bool, marks: list[str] | None = None,
             text = f"<b>{text}</b>"
         elif i == strike:
             text = f"<s>{text}</s>"
+        if i:
+            lines.append("")   # a blank line between options keeps them easy to tell apart
         lines.append(f"{(marks or KEYCAPS)[i]} {text}")
         if english and q.en:
             lines.append(f"{INDENT}<i>{escape(q.en.answers[i])}</i>")
@@ -111,10 +102,9 @@ def exam_question(q: Question, s: Session, now: float | None = None) -> str:
     lines = [
         f"📝 <b>Prüfung</b> · Frage {s.position + 1}/{s.total} · ⏱ {format_time(s.remaining(now))}",
         _label(q), "",
-        *_question(q, english=False),
+        *_question(q, english=False), "",
+        *_answers(q, english=False),
     ]
-    if has_long_answers(q):   # the buttons cut them, so list them in full
-        lines += ["", *_answers(q, english=False)]
     return "\n".join(lines)
 
 

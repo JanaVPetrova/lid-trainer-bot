@@ -7,8 +7,6 @@ import pytest
 from lid_bot import catalog
 from lid_bot.catalog import STATES
 from lid_bot.render import (
-    BUTTON_MAX,
-    button_label,
     exam_question,
     learn_feedback,
     learn_question,
@@ -97,18 +95,20 @@ def test_exam_is_german_only(cat):
     assert "🇬🇧" not in text and escape(q.en.question) not in text
 
 
-def test_exam_lists_answers_only_when_buttons_cut_them(cat):
+def test_exam_lists_all_answers_with_blank_lines(cat):
     s = new_exam(cat, "BE", random.Random(0), now=0)
-    short, long_ = cat.by_id("g6"), cat.by_id("g5")
-    assert "Grundgesetz" not in exam_question(short, s, now=0)
-    assert long_.de.answers[2] in exam_question(long_, s, now=0)
+    q = cat.by_id("g6")
+    text = exam_question(q, s, now=0)
+    for i, a in enumerate(q.de.answers):
+        assert f"{'1️⃣2️⃣3️⃣4️⃣'[i * 3:i * 3 + 3]} {escape(a)}" in text
+    assert f"{escape(q.de.answers[0])}\n\n2️⃣" in text
 
 
-def test_button_labels():
-    assert button_label(0, "Grundgesetz") == "1️⃣ Grundgesetz"
-    long_label = button_label(3, "x" * 100)
-    assert long_label.startswith("4️⃣ ") and long_label.endswith("…")
-    assert len(long_label) <= BUTTON_MAX + 4
+def test_learn_has_blank_line_between_options(cat):
+    s = new_learn(cat, "BE", random.Random(0), now=0)
+    q = cat.by_id("g1")
+    text = learn_question(q, s, 0, 0)
+    assert f"<i>{escape(q.en.answers[0])}</i>\n\n2️⃣" in text
 
 
 def test_render_escapes_html(cat):

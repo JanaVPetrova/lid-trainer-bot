@@ -160,10 +160,10 @@ async def test_learn_round_is_33_bilingual_questions_with_answer_buttons(bot):
     assert "📘 <b>Learn</b> · 1/33" in first["text"]
     assert "🇬🇧" in first["text"] and escape(q.en.question) in first["text"]   # no toggle
     rows = keyboard(first)
-    assert len(rows) == 5                                  # 4 answers + Stop
-    assert rows[0][0]["text"].startswith("1️⃣ ")
+    assert [b["text"] for b in rows[0]] == ["1", "2", "3", "4"]   # numbers only, one row
     assert rows[0][0]["callback_data"] == f"a:{s.sid}:0:0"
-    assert rows[4][0]["text"] == "⏹ Stop" and rows[4][0]["callback_data"] == f"x:{s.sid}"
+    assert len(rows) == 2 and rows[1][0]["text"] == "⏹ Stop"
+    assert rows[1][0]["callback_data"] == f"x:{s.sid}"
 
 
 async def test_learn_feedback_then_next_question(bot):
@@ -298,9 +298,10 @@ async def test_exam_is_german_only_with_answer_buttons(bot):
     q = app.bot_data["catalog"].by_id(s.question_ids[0])
     assert escape(q.en.question) not in first["text"]
     rows = keyboard(first)
-    assert len(rows) == 4                                  # no Stop button in the exam
-    assert [r[0]["text"][4:].rstrip("…") for r in rows] == \
-        [a[: len(r[0]["text"][4:].rstrip("…"))] for a, r in zip(q.de.answers, rows)]
+    assert [b["text"] for b in rows[0]] == ["1", "2", "3", "4"]
+    assert rows[1][0]["text"] == "⏹ Stop"
+    for a in q.de.answers:                                 # answers are in the message
+        assert escape(a) in first["text"]
     await send(press(f"a:{s.sid}:0:1"))
     assert "Richtig" not in req.last_text() and "Falsch" not in req.last_text()
     assert "➡️ 2️⃣" in req.sent("editMessageText")[-1]["text"]
@@ -332,6 +333,17 @@ async def test_exam_blocks_learn_and_times_out(bot):
     await send(press(f"a:{s.sid}:1:0"))
     text = summary_text(req)
     assert "Time is up" in text and "Not answered  <b>32</b>" in text
+
+
+async def test_stop_button_ends_exam(bot):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/exam"))
+    s = app.user_data[42]["session"]
+    await send(press(f"x:{s.sid}"))
+    assert "Stopped" in summary_text(req) and s.scored
+    stats = app.bot_data["storage"].stats(42, {"g1"}, 17)
+    assert stats.exams == 0                                # a stopped exam is not counted
 
 
 async def test_stop_exam_and_testcenter(bot):
