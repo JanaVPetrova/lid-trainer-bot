@@ -4,9 +4,12 @@ service: lid-trainer-bot
 image: janavpetrova/lid-trainer-bot
 
 servers:
-  bot:                  # not "web", so Kamal runs no proxy for it
+  bot:
     hosts:
       - <%= ENV.fetch("DROPLET_IP") %>
+    # No kamal-proxy: the bot serves no HTTP. This also leaves alone any kamal-proxy
+    # that other apps on the same server already run.
+    proxy: false
 
 primary_role: bot
 
