@@ -129,8 +129,8 @@ def _chunks(text: str, size: int) -> list[str]:
 # -- commands -------------------------------------------------------------
 
 HELP = (
-    "📘 /learn – a round of {n} random questions ({g} general + {s} for your state), "
-    "German + English, with the answer after each one\n"
+    "📘 /learn – a round of {n} questions ({g} general + {s} for your state) in German, "
+    "the English hidden in a spoiler, with the answer after each one\n"
     "🔁 /review – a round of the questions you got wrong\n"
     "📝 /exam – mock exam: {n} questions, German only, {m} minutes\n"
     "⏹ /stop – end the current round or exam\n"
@@ -428,7 +428,7 @@ async def on_old_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
 # -- wiring ---------------------------------------------------------------
 
 MENU = [
-    ("learn", "Round of 33 questions, German + English"),
+    ("learn", "Round of 33 questions, English in a spoiler"),
     ("review", "Practise your wrong answers"),
     ("exam", "Mock exam: 33 questions, German only, 60 min"),
     ("stop", "End the current round or exam"),

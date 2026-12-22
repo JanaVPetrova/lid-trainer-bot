@@ -108,13 +108,26 @@ def test_learn_has_blank_line_between_options(cat):
     s = new_learn(cat, "BE", random.Random(0), now=0)
     q = cat.by_id("g1")
     text = learn_question(q, s, 0, 0)
-    assert f"<i>{escape(q.en.answers[0])}</i>\n\n2️⃣" in text
+    assert f"{escape(q.de.answers[0])}\n\n2️⃣ {escape(q.de.answers[1])}" in text
+
+
+def test_learn_hides_english_in_a_spoiler_below_the_german(cat):
+    s = new_learn(cat, "BE", random.Random(0), now=0)
+    q = cat.by_id("g1")
+    for text in (learn_question(q, s, 0, 0), learn_feedback(q, s, 0, 1)):
+        de_end = text.index(escape(q.de.answers[3]))
+        spoiler = text.index("<tg-spoiler>")
+        assert de_end < spoiler < text.index("</tg-spoiler>")
+        hidden = text[spoiler:text.index("</tg-spoiler>")]
+        assert escape(q.en.question) in hidden
+        assert all(escape(a) in hidden for a in q.en.answers)
+        assert escape(q.en.question) not in text[:spoiler]
 
 
 def test_render_escapes_html(cat):
     s = new_learn(cat, "BE", random.Random(0), now=0)
     text = learn_question(cat.by_id("g13"), s, 0, 0)   # contains quotes
-    for tag in ("<b>", "</b>", "<i>", "</i>"):
+    for tag in ("<b>", "</b>", "<i>", "</i>", "<tg-spoiler>", "</tg-spoiler>"):
         text = text.replace(tag, "")
     assert "<" not in text
 

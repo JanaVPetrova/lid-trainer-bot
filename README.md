@@ -8,8 +8,9 @@ A Telegram bot for practising the German **„Leben in Deutschland“** test and
 - **You choose your state** (Bundesland) in the bot with `/state`. You always
   practise the 310 questions that apply to you: 300 general + 10 for your state.
 - **Learning rounds** of 33 random questions (30 general + 3 for your state)
-  show German and English **together on one screen**, with no toggle. You tap
-  an answer button, see right or wrong at once, and get a summary of your
+  show the German question and answers, with the English translation on the
+  same screen underneath, hidden in a Telegram spoiler: tap it to read it. You
+  tap an answer number, see right or wrong at once, and get a summary of your
   right and wrong answers at the end. Answers are in the same order as in the
   BAMF PDF.
 - **Spaced repetition** (Leitner boxes): a question you get wrong comes back in
@@ -28,7 +29,7 @@ A Telegram bot for practising the German **„Leben in Deutschland“** test and
 |---|---|
 | `/start` | Shows the catalogue date and question count, and asks for your state |
 | `/state` | Changes your federal state |
-| `/learn` | A round of 33 questions, German + English. Tap the number buttons 1–4 to answer and see the right answer after each one, with statistics at the end. The ⏹ Stop button under each question ends the round early |
+| `/learn` | A round of 33 questions in German, with the English hidden in a spoiler underneath. Tap the number buttons 1–4 to answer and see the right answer after each one, with statistics at the end. The ⏹ Stop button under each question ends the round early |
 | `/review` | A round of up to 33 due questions, weakest first: your mistakes and the questions to repeat today |
 | `/exam` | Timed mock exam: 33 questions in German only, 60 minutes, reminder at 10 minutes left, results at the end. Number buttons and ⏹ Stop, as in /learn |
 | `/stop` | Ends the current round or mock exam and shows the statistics |

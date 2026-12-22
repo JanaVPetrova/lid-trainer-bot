@@ -23,15 +23,13 @@ def _label(q: Question) -> str:
     return f"<i>{escape(q.label)}</i>"
 
 
-def _question(q: Question, english: bool) -> list[str]:
-    lines = [f"<b>{escape(q.de.question)}</b>"]
-    if english and q.en:
-        lines.append(f"🇬🇧 <i>{escape(q.en.question)}</i>")
-    return lines
+def _question(q: Question) -> list[str]:
+    return [f"<b>{escape(q.de.question)}</b>"]
 
 
-def _answers(q: Question, english: bool, marks: list[str] | None = None,
+def _answers(q: Question, marks: list[str] | None = None,
              bold: int | None = None, strike: int | None = None) -> list[str]:
+    """The German answers, with a blank line between options so they are easy to tell apart."""
     lines = []
     for i, de in enumerate(q.de.answers):
         text = escape(de)
@@ -40,11 +38,19 @@ def _answers(q: Question, english: bool, marks: list[str] | None = None,
         elif i == strike:
             text = f"<s>{text}</s>"
         if i:
-            lines.append("")   # a blank line between options keeps them easy to tell apart
+            lines.append("")
         lines.append(f"{(marks or KEYCAPS)[i]} {text}")
-        if english and q.en:
-            lines.append(f"{INDENT}<i>{escape(q.en.answers[i])}</i>")
     return lines
+
+
+def _english_spoiler(q: Question) -> list[str]:
+    """The English question and answers, hidden until tapped (Telegram spoiler)."""
+    if not q.en:
+        return []
+    body = [f"🇬🇧 <i>{escape(q.en.question)}</i>"]
+    for i, en in enumerate(q.en.answers):
+        body += ["", f"{KEYCAPS[i]} <i>{escape(en)}</i>"]
+    return ["", "<tg-spoiler>" + "\n".join(body) + "</tg-spoiler>"]
 
 
 # -- learn / review --------------------------------------------------------
@@ -59,9 +65,10 @@ def learn_question(q: Question, s: Session, right: int, wrong: int) -> str:
         head += f"   ✅ {right} · ❌ {wrong}"
     return "\n".join([
         head, _label(q), "",
-        *_question(q, english=True), "",
-        *_answers(q, english=True), "",
-        "👇 <i>Tap your answer</i>",
+        *_question(q), "",
+        *_answers(q),
+        *_english_spoiler(q), "",
+        "👇 <i>Tap a number · tap the hidden text for English</i>",
     ])
 
 
@@ -88,9 +95,9 @@ def learn_feedback(q: Question, s: Session, pos: int, chosen: int,
                else f"❌ <b>Falsch.</b> The right answer is {KEYCAPS[q.correct]}")
     return "\n".join([
         f"{_learn_title(s)} · {pos + 1}/{s.total}", _label(q), "",
-        *_question(q, english=True), "",
-        *_answers(q, english=True, marks=marks, bold=q.correct,
-                  strike=None if ok else chosen), "",
+        *_question(q), "",
+        *_answers(q, marks=marks, bold=q.correct, strike=None if ok else chosen),
+        *_english_spoiler(q), "",
         verdict,
         *([next_review(card, now)] if card is not None else []),
     ])
@@ -102,8 +109,8 @@ def exam_question(q: Question, s: Session, now: float | None = None) -> str:
     lines = [
         f"📝 <b>Prüfung</b> · Frage {s.position + 1}/{s.total} · ⏱ {format_time(s.remaining(now))}",
         _label(q), "",
-        *_question(q, english=False), "",
-        *_answers(q, english=False),
+        *_question(q), "",
+        *_answers(q),
     ]
     return "\n".join(lines)
 
@@ -112,7 +119,7 @@ def exam_answered(q: Question, s: Session, pos: int, chosen: int) -> str:
     return "\n".join([
         f"📝 <b>Prüfung</b> · Frage {pos + 1}/{s.total}",
         _label(q), "",
-        *_question(q, english=False), "",
+        *_question(q), "",
         f"➡️ {KEYCAPS[chosen]} {escape(q.de.answers[chosen])}",
     ])
 
