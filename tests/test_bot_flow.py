@@ -13,7 +13,6 @@ from telegram import Update
 from telegram.request import BaseRequest
 
 from lid_bot.bot import build_app
-from lid_bot.exam import Exam
 
 USER = {"id": 42, "is_bot": False, "first_name": "Test"}
 CHAT = {"id": 42, "type": "private"}
@@ -121,79 +120,213 @@ async def test_state_is_configurable(bot):
     assert "Hamburg" in req.last_text()
 
 
-async def test_learn_answers_and_feedback(bot):
+def summary_text(req):
+    """The end-of-round summary, which may span several messages."""
+    texts = [p["text"] for p in req.sent()]
+    start = max(i for i, t in enumerate(texts) if "finished</b>" in t or "beendet</b>" in t)
+    return "\n\n".join(texts[start:])
+
+
+def keyboard(params):
+    return params["reply_markup"]["inline_keyboard"]
+
+
+def questions(req):
+    """sendMessage calls that carry answer buttons."""
+    return [p for p in req.sent() if p.get("reply_markup") and
+            keyboard(p)[0][0]["callback_data"].startswith("a:")]
+
+
+async def answer_all(app, req, send, right_until):
+    s = app.user_data[42]["session"]
+    cat = app.bot_data["catalog"]
+    for pos, qid in enumerate(list(s.question_ids)):
+        right = cat.by_id(qid).correct
+        choice = right if pos < right_until else (right + 1) % 4
+        await send(press(f"a:{s.sid}:{pos}:{choice}"))
+    return s
+
+
+async def test_learn_round_is_33_bilingual_questions_with_answer_buttons(bot):
     app, req, send = bot
     await send(press("st:BE"))
     await send(command("/learn"))
-    text = req.sent()[-1]["text"]
-    assert "Aufgabe 1" in text and "1/310" in text
-    assert "🇩🇪" in text and "🇬🇧" in text     # both languages, no toggle
-    await send(press("p:seq:g1:3"))            # correct: Meinungsfreiheit
-    assert "Richtig" in req.last_text()
-    await send(press("p:seq:g1:0"))
-    assert "Falsch" in req.last_text() and "the answer is 4" in req.last_text()
-    await send(press("n:seq"))
-    assert "Aufgabe 2" in req.sent()[-1]["text"]
+    s = app.user_data[42]["session"]
+    assert s.kind == "learn" and s.total == 33
+    assert sum(q.startswith("BE-") for q in s.question_ids) == 3
+    first = questions(req)[-1]
+    q = app.bot_data["catalog"].by_id(s.question_ids[0])
+    assert "📘 <b>Learn</b> · 1/33" in first["text"]
+    assert "🇬🇧" in first["text"] and q.en.question in first["text"]   # no toggle
+    rows = keyboard(first)
+    assert len(rows) == 5                                  # 4 answers + Stop
+    assert rows[0][0]["text"].startswith("1️⃣ ")
+    assert rows[0][0]["callback_data"] == f"a:{s.sid}:0:0"
+    assert rows[4][0]["text"] == "⏹ Stop" and rows[4][0]["callback_data"] == f"x:{s.sid}"
+
+
+async def test_learn_feedback_then_next_question(bot):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/learn"))
+    s = app.user_data[42]["session"]
+    q = app.bot_data["catalog"].by_id(s.question_ids[0])
+    await send(press(f"a:{s.sid}:0:{(q.correct + 1) % 4}"))
+    edits = req.sent("editMessageText")
+    assert "❌ <b>Falsch.</b>" in edits[-1]["text"]
+    assert "reply_markup" not in edits[-1]                 # buttons gone after answering
+    nxt = questions(req)[-1]
+    assert "2/33" in nxt["text"] and "✅ 0 · ❌ 1" in nxt["text"]
+    await send(press(f"a:{s.sid}:0:0"))                   # old button again: ignored
+    assert len(s.answers) == 1
+
+
+async def test_full_learn_round_ends_with_statistics(bot):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/learn"))
+    await answer_all(app, req, send, right_until=25)
+    text = summary_text(req)
+    assert "🏁 <b>Round finished</b>" in text
+    assert "✅ Right       <b>25</b>" in text and "❌ Wrong       <b>8</b>" in text
+    assert "🟩" in text and "76%" in text and "Bestanden" in text
+    assert "<b>8.</b>" in text and "/review" in text
+
+
+async def test_stop_button_ends_learn_round(bot):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/learn"))
+    s = app.user_data[42]["session"]
+    q = app.bot_data["catalog"].by_id(s.question_ids[0])
+    await send(press(f"a:{s.sid}:0:{q.correct}"))
+    await send(press(f"x:{s.sid}"))
+    text = summary_text(req)
+    assert "Stopped" in text and "✅ Right       <b>1</b>" in text
+    assert "Not answered  <b>32</b>" in text
+    n = len(req.sent())
+    await send(press(f"x:{s.sid}"))                       # second tap: nothing more
+    assert len(req.sent()) == n
+
+
+async def test_stop_command_ends_learn_round(bot):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/learn"))
+    await send(command("/stop"))
+    assert "Stopped" in req.sent()[-1]["text"]
+    await send(command("/stop"))
+    assert "Nothing is running" in req.sent()[-1]["text"]
+
+
+async def test_random_is_gone(bot):
+    app, req, send = bot
+    handlers = [h for group in app.handlers.values() for h in group]
+    commands = {c for h in handlers for c in getattr(h, "commands", ())}
+    assert "random" not in commands
+    assert {"learn", "review", "exam", "stop"} <= commands
+    from lid_bot.bot import MENU, set_menu
+    assert "random" not in {c for c, _ in MENU} and {c for c, _ in MENU} <= commands | {"help"}
+    await set_menu(app)
+    menu = req.sent("setMyCommands")[-1]["commands"]
+    assert [c["command"] for c in menu] == [c for c, _ in MENU]
 
 
 async def test_picture_question_sends_photo(bot):
     app, req, send = bot
     await send(press("st:BE"))
-    app.bot_data["storage"].set_next_seq(42, 300)  # BE-1, the coat of arms
     await send(command("/learn"))
+    s = app.user_data[42]["session"]
+    s.question_ids[0] = "BE-1"                             # the coat of arms
+    s.answers.clear()
+    await send(command("/learn"))                         # new round...
+    s = app.user_data[42]["session"]
+    s.question_ids[1] = "BE-1"
+    q0 = app.bot_data["catalog"].by_id(s.question_ids[0])
+    await send(press(f"a:{s.sid}:0:{q0.correct}"))         # ...next question is BE-1
     assert req.sent("sendPhoto"), "expected the coat-of-arms picture"
-    assert "Welches Wappen gehört zum Bundesland Berlin?" in req.sent()[-1]["text"]
+    assert "Welches Wappen gehört zum Bundesland Berlin?" in questions(req)[-1]["text"]
 
 
-async def test_review_lists_wrong_answers(bot):
+async def test_review_round_of_wrong_answers(bot):
     app, req, send = bot
     await send(press("st:BE"))
-    await send(press("p:rnd:g6:0"))   # wrong
-    await send(command("/review"))
-    assert "Aufgabe 6" in req.sent()[-1]["text"]
-    await send(press("p:rev:g6:3"))   # right now
     await send(command("/review"))
     assert "Nothing to review" in req.sent()[-1]["text"]
+    await send(command("/learn"))
+    await answer_all(app, req, send, right_until=30)       # 3 wrong
+    await send(command("/review"))
+    s = app.user_data[42]["session"]
+    assert s.kind == "review" and s.total == 3
+    assert "🔁 <b>Review</b> · 1/3" in questions(req)[-1]["text"]
+    await answer_all(app, req, send, right_until=3)
+    assert "🏁 <b>Review finished</b>" in req.sent()[-1]["text"]
+    await send(command("/review"))
+    assert "Nothing to review" in req.sent()[-1]["text"]
+
+
+async def test_exam_is_german_only_with_answer_buttons(bot):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/exam"))
+    s = app.user_data[42]["session"]
+    assert s.kind == "exam" and s.total == 33
+    assert sum(q.startswith("BE-") for q in s.question_ids) == 3
+    first = questions(req)[-1]
+    assert "📝 <b>Prüfung</b> · Frage 1/33" in first["text"]
+    assert "🇬🇧" not in first["text"]
+    q = app.bot_data["catalog"].by_id(s.question_ids[0])
+    assert q.en.question not in first["text"]
+    rows = keyboard(first)
+    assert len(rows) == 4                                  # no Stop button in the exam
+    assert [r[0]["text"][4:].rstrip("…") for r in rows] == \
+        [a[: len(r[0]["text"][4:].rstrip("…"))] for a, r in zip(q.de.answers, rows)]
+    await send(press(f"a:{s.sid}:0:1"))
+    assert "Richtig" not in req.last_text() and "Falsch" not in req.last_text()
+    assert "➡️ 2️⃣" in req.sent("editMessageText")[-1]["text"]
 
 
 async def test_full_mock_exam(bot):
     app, req, send = bot
     await send(press("st:BE"))
     await send(command("/exam"))
-    exam: Exam = app.user_data[42]["exam"]
-    assert exam.total == 33
-    assert sum(q.startswith("BE-") for q in exam.question_ids) == 3
-    assert "Frage 1/33" in req.sent()[-1]["text"] and "⏱ 60:00" in req.sent()[-1]["text"] \
-        or "⏱ 59:5" in req.sent()[-1]["text"]
-    cat = app.bot_data["catalog"]
-    for pos, qid in enumerate(exam.question_ids):
-        right = cat.by_id(qid).correct
-        await send(press(f"e:{pos}:{right if pos < 20 else (right + 1) % 4}"))
-    result = [p["text"] for p in req.sent() if p["text"].startswith("<b>Result")]
-    assert result and "20/33" in result[0] and "Bestanden" in result[0]
-    s = app.bot_data["storage"].stats(42, {q.id for q in cat.pool("BE")}, 17)
+    await answer_all(app, req, send, right_until=20)
+    text = summary_text(req)
+    assert "📝 <b>Prüfung beendet</b>" in text and "Bestanden" in text
+    assert "✅ Right       <b>20</b>" in text
+    s = app.bot_data["storage"].stats(42, {q.id for q in app.bot_data["catalog"].pool("BE")}, 17)
     assert s.exams == 1 and s.best == 20
 
 
-async def test_exam_ignores_double_press_and_times_out(bot):
+async def test_exam_blocks_learn_and_times_out(bot):
     app, req, send = bot
     await send(press("st:BE"))
     await send(command("/exam"))
-    await send(press("e:0:1"))
-    await send(press("e:0:2"))   # same question again: ignored
-    exam: Exam = app.user_data[42]["exam"]
-    assert exam.answers == {0: 1}
-    exam.started_at -= 3601      # an hour later
-    await send(press("e:1:0"))
-    result = [p["text"] for p in req.sent() if p["text"].startswith("<b>Result")]
-    assert result and "time is up" in result[0] and "Answered: 1/33" in result[0]
+    s = app.user_data[42]["session"]
+    await send(press(f"a:{s.sid}:0:1"))
+    await send(press(f"a:{s.sid}:0:2"))                   # same question again: ignored
+    assert s.answers == {0: 1}
+    await send(command("/learn"))
+    assert "mock exam is running" in req.sent()[-1]["text"]
+    s.started_at -= 3601                                   # an hour later
+    await send(press(f"a:{s.sid}:1:0"))
+    text = summary_text(req)
+    assert "Time is up" in text and "Not answered  <b>32</b>" in text
 
 
-async def test_stop_and_testcenter(bot):
+async def test_stop_exam_and_testcenter(bot):
     app, req, send = bot
     await send(press("st:BE"))
     await send(command("/exam"))
     await send(command("/stop"))
-    assert any("stopped" in p["text"] for p in req.sent())
+    assert "Stopped" in summary_text(req)
     await send(command("/testcenter"))
     assert "oet.bamf.de" in req.sent()[-1]["text"]
+
+
+async def test_buttons_from_the_old_version_are_answered(bot):
+    app, req, send = bot
+    await send(press("p:seq:g1:3"))
+    await send(press("e:0:1"))
+    toasts = [p for n, p in req.calls if n == "answerCallbackQuery"]
+    assert len(toasts) == 2 and "no longer active" in toasts[0]["text"]

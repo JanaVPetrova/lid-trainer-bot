@@ -5,15 +5,25 @@ import pytest
 
 from lid_bot import catalog
 from lid_bot.catalog import STATES
-from lid_bot.exam import (
+from lid_bot.render import (
+    BUTTON_MAX,
+    button_label,
+    exam_question,
+    learn_feedback,
+    learn_question,
+    progress_bar,
+    summary,
+)
+from lid_bot.session import (
     EXAM_GENERAL,
     EXAM_SECONDS,
     EXAM_STATE,
     format_time,
     new_exam,
+    new_learn,
+    new_review,
     score,
 )
-from lid_bot.render import question_text
 from lid_bot.storage import Storage
 
 
@@ -57,21 +67,123 @@ def test_answer_order_is_the_pdf_order(cat):
     )
 
 
-def test_render_shows_german_and_english_together(cat):
+def test_learn_shows_german_and_english_together(cat):
+    s = new_learn(cat, "BE", random.Random(0), now=0)
+    s.question_ids[0] = "g1"
     q = cat.by_id("g1")
-    text = question_text(q, "1/33")
-    assert "🇩🇪" in text and "🇬🇧" in text
+    text = learn_question(q, s, 0, 0)
+    assert "📘 <b>Learn</b> · 1/33" in text
+    assert q.de.question in text and q.en.question in text
     for de, en in zip(q.de.answers, q.en.answers):
         assert de in text and en in text
-    revealed = question_text(q, reveal=3, chosen=0)
-    assert "✅  hier Meinungsfreiheit gilt." in revealed
-    assert "❌  hier Religionsfreiheit gilt." in revealed
+
+
+def test_learn_feedback_marks_right_and_wrong(cat):
+    s = new_learn(cat, "BE", random.Random(0), now=0)
+    q = cat.by_id("g1")
+    wrong = learn_feedback(q, s, 0, chosen=0)
+    assert "✅ <b>hier Meinungsfreiheit gilt.</b>" in wrong
+    assert "❌ <s>hier Religionsfreiheit gilt.</s>" in wrong
+    assert "Falsch" in wrong
+    assert "Richtig" in learn_feedback(q, s, 0, chosen=3)
+
+
+def test_exam_is_german_only(cat):
+    s = new_exam(cat, "BE", random.Random(0), now=0)
+    q = cat.by_id(s.question_ids[0])
+    text = exam_question(q, s, now=0)
+    assert "⏱ 60:00" in text and "Frage 1/33" in text
+    assert "🇬🇧" not in text and q.en.question not in text
+
+
+def test_exam_lists_answers_only_when_buttons_cut_them(cat):
+    s = new_exam(cat, "BE", random.Random(0), now=0)
+    short, long_ = cat.by_id("g6"), cat.by_id("g5")
+    assert "Grundgesetz" not in exam_question(short, s, now=0)
+    assert long_.de.answers[2] in exam_question(long_, s, now=0)
+
+
+def test_button_labels():
+    assert button_label(0, "Grundgesetz") == "1️⃣ Grundgesetz"
+    long_label = button_label(3, "x" * 100)
+    assert long_label.startswith("4️⃣ ") and long_label.endswith("…")
+    assert len(long_label) <= BUTTON_MAX + 4
 
 
 def test_render_escapes_html(cat):
-    q = cat.by_id("g13")  # contains quotes
-    assert "<" not in question_text(q).replace("<b>", "").replace("</b>", "") \
-        .replace("<i>", "").replace("</i>", "")
+    s = new_learn(cat, "BE", random.Random(0), now=0)
+    text = learn_question(cat.by_id("g13"), s, 0, 0)   # contains quotes
+    for tag in ("<b>", "</b>", "<i>", "</i>"):
+        text = text.replace(tag, "")
+    assert "<" not in text
+
+
+def test_progress_bar():
+    assert progress_bar(0, 0) == "⬜" * 10
+    assert progress_bar(25, 33) == "🟩" * 8 + "🟥" * 2
+    assert progress_bar(33, 33) == "🟩" * 10
+
+
+def test_learn_summary(cat):
+    s = new_learn(cat, "BE", random.Random(6), now=0)
+    for pos, qid in enumerate(s.question_ids):
+        right = cat.by_id(qid).correct
+        s.answer(pos, right if pos < 30 else (right + 1) % 4, now=1)
+    text = summary(cat, s, score(cat, s))
+    assert "🏁 <b>Round finished</b>" in text
+    assert "✅ Right       <b>30</b>" in text and "❌ Wrong       <b>3</b>" in text
+    assert "91%" in text and "Bestanden" in text
+    assert text.count("<b>1.</b>") == 1 and "<b>3.</b>" in text and "<b>4.</b>" not in text
+    assert "/review" in text
+
+
+def test_stopped_learn_summary_counts_answered_only(cat):
+    s = new_learn(cat, "BE", random.Random(7), now=0)
+    for pos in range(4):
+        s.answer(pos, cat.by_id(s.question_ids[pos]).correct, now=1)
+    text = summary(cat, s, score(cat, s), stopped=True)
+    assert "Stopped" in text and "100%" in text
+    assert "Not answered  <b>29</b>" in text
+    assert "Your mistakes" not in text         # unanswered questions are not listed
+    assert "Bestanden" not in text             # no pass verdict for a partial round
+
+
+def test_exam_summary(cat):
+    s = new_exam(cat, "BE", random.Random(8), now=0)
+    for pos in range(10):
+        s.answer(pos, cat.by_id(s.question_ids[pos]).correct, now=1)
+    text = summary(cat, s, score(cat, s), timed_out=True, seconds_used=3600)
+    assert "Time is up" in text and "10/33" in text and "Nicht bestanden" in text
+    assert "⏱ Time: 60:00 of 60:00" in text
+    assert "Not answered  <b>23</b>" in text
+    assert "Your mistakes" not in text      # nothing was answered wrong
+
+
+def test_review_round(cat):
+    s = new_review(["g1", "g2", "BE-3"], "BE", random.Random(0), now=0)
+    assert sorted(s.question_ids) == ["BE-3", "g1", "g2"] and s.duration is None
+    big = new_review([q.id for q in cat.general], "BE", random.Random(0), now=0)
+    assert big.total == 33
+
+
+def test_old_pickled_exam_still_loads(cat):
+    """The deployed version pickled lid_bot.exam.Exam without kind/sid/state."""
+    import pickle
+
+    from lid_bot import session as session_mod
+    s = new_exam(cat, "BE", random.Random(9), now=0)
+    for name in ("kind", "sid", "state"):
+        del s.__dict__[name]
+    cls = session_mod.Session
+    cls.__module__, cls.__qualname__ = "lid_bot.exam", "Exam"
+    try:
+        data = pickle.dumps({"exam": s})
+    finally:
+        cls.__module__, cls.__qualname__ = "lid_bot.session", "Session"
+    assert b"lid_bot.exam" in data
+    old = pickle.loads(data)["exam"]
+    assert isinstance(old, session_mod.Session)
+    assert old.kind == "exam" and old.sid == "" and old.total == 33
 
 
 @pytest.mark.parametrize("state", ["BE", "BY", "HB"])

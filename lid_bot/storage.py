@@ -11,7 +11,7 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
     user_id   INTEGER PRIMARY KEY,
     state     TEXT,
-    next_seq  INTEGER NOT NULL DEFAULT 0
+    next_seq  INTEGER NOT NULL DEFAULT 0   -- unused since rounds replaced sequential /learn
 );
 CREATE TABLE IF NOT EXISTS attempts (
     user_id   INTEGER NOT NULL,
@@ -64,15 +64,6 @@ class Storage:
             self._ensure(user_id)
             self.db.execute("UPDATE users SET state = ? WHERE user_id = ?", (state, user_id))
 
-    def next_seq(self, user_id: int) -> int:
-        row = self.db.execute("SELECT next_seq FROM users WHERE user_id = ?", (user_id,)).fetchone()
-        return row[0] if row else 0
-
-    def set_next_seq(self, user_id: int, pos: int) -> None:
-        with self.db:
-            self._ensure(user_id)
-            self.db.execute("UPDATE users SET next_seq = ? WHERE user_id = ?", (pos, user_id))
-
     # -- progress ---------------------------------------------------------
 
     def record(self, user_id: int, qid: str, ok: bool) -> None:
@@ -123,4 +114,3 @@ class Storage:
         with self.db:
             self.db.execute("DELETE FROM attempts WHERE user_id = ?", (user_id,))
             self.db.execute("DELETE FROM exams WHERE user_id = ?", (user_id,))
-            self.db.execute("UPDATE users SET next_seq = 0 WHERE user_id = ?", (user_id,))

@@ -4,11 +4,10 @@ from __future__ import annotations
 
 import logging
 import os
-import random
 from html import escape
 from pathlib import Path
 
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.constants import ParseMode
 from telegram.ext import (
     Application,
@@ -21,18 +20,27 @@ from telegram.ext import (
 
 from . import catalog as catalog_mod
 from .catalog import DATA_DIR, STATES, Catalog, Question
-from .exam import (
+from .render import (
+    button_label,
+    exam_answered,
+    exam_question,
+    learn_feedback,
+    learn_question,
+    summary,
+)
+from .session import (
     EXAM_GENERAL,
     EXAM_SECONDS,
     EXAM_STATE,
     PASS_NATURALISATION,
     PASS_ORIENTATION,
-    Exam,
+    Session,
     format_time,
     new_exam,
+    new_learn,
+    new_review,
     score,
 )
-from .render import question_text
 from .storage import Storage
 
 log = logging.getLogger(__name__)
@@ -57,22 +65,12 @@ def user_state(ctx: ContextTypes.DEFAULT_TYPE, user_id: int) -> str | None:
     return db(ctx).get_state(user_id) or ctx.bot_data.get("default_state")
 
 
-def pool(ctx: ContextTypes.DEFAULT_TYPE, state: str) -> list[Question]:
-    return cat(ctx).pool(state)
-
-
 def catalog_line(c: Catalog, state: str | None) -> str:
     total = len(c.general) + (len(c.states[state]) if state else 10)
     line = f"BAMF Gesamtfragenkatalog, Stand {c.stand} — {total} questions"
     if state:
         line += f" ({len(c.general)} general + 10 for {STATES[state]})"
     return line
-
-
-def answer_keyboard(prefix: str) -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(
-        [[InlineKeyboardButton(str(i + 1), callback_data=f"{prefix}:{i}") for i in range(4)]]
-    )
 
 
 def state_keyboard() -> InlineKeyboardMarkup:
@@ -84,13 +82,21 @@ def state_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(rows)
 
 
-async def send_question(ctx: ContextTypes.DEFAULT_TYPE, chat_id: int, q: Question,
-                        header: str, markup: InlineKeyboardMarkup) -> None:
-    if q.image:
-        with open(DATA_DIR / "images" / q.image, "rb") as f:
-            await ctx.bot.send_photo(chat_id, f, caption=q.image_credit)
-    await ctx.bot.send_message(chat_id, question_text(q, header), parse_mode=HTML,
-                               reply_markup=markup)
+def answer_keyboard(q: Question, s: Session, with_stop: bool) -> InlineKeyboardMarkup:
+    """One button per answer (German, PDF order), plus a Stop button in learn rounds."""
+    rows = [[InlineKeyboardButton(button_label(i, text),
+                                  callback_data=f"a:{s.sid}:{s.position}:{i}")]
+            for i, text in enumerate(q.de.answers)]
+    if with_stop:
+        rows.append([InlineKeyboardButton("⏹ Stop", callback_data=f"x:{s.sid}")])
+    return InlineKeyboardMarkup(rows)
+
+
+def current(ctx: ContextTypes.DEFAULT_TYPE) -> Session | None:
+    # Older versions kept a running exam under "exam"; its buttons no longer work.
+    ctx.user_data.pop("exam", None)
+    ctx.user_data.pop("exam_state", None)
+    return ctx.user_data.get("session")
 
 
 async def need_state(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> str | None:
@@ -102,18 +108,36 @@ async def need_state(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> str | No
     return state
 
 
+async def send_chunks(ctx: ContextTypes.DEFAULT_TYPE, chat_id: int, text: str) -> None:
+    for chunk in _chunks(text, 4000):
+        await ctx.bot.send_message(chat_id, chunk, parse_mode=HTML)
+
+
+def _chunks(text: str, size: int) -> list[str]:
+    """Split at blank lines where possible, so a question block is not cut in half."""
+    out, cur = [], ""
+    for block in text.split("\n\n"):
+        if cur and len(cur) + len(block) + 2 > size:
+            out.append(cur)
+            cur = ""
+        cur = f"{cur}\n\n{block}" if cur else block
+    if cur:
+        out.append(cur)
+    return out
+
+
 # -- commands -------------------------------------------------------------
 
 HELP = (
-    "/learn – all questions in catalogue order\n"
-    "/random – a random question\n"
-    "/review – questions you got wrong\n"
-    "/exam – timed mock exam: {n} questions ({g} general + {s} state), {m} minutes\n"
-    "/stop – end the running mock exam\n"
-    "/stats – your progress\n"
-    "/state – change your federal state\n"
-    "/testcenter – the official BAMF online test, for a final check in German\n"
-    "/reset – delete your progress"
+    "📘 /learn – a round of {n} random questions ({g} general + {s} for your state), "
+    "German + English, with the answer after each one\n"
+    "🔁 /review – a round of the questions you got wrong\n"
+    "📝 /exam – mock exam: {n} questions, German only, {m} minutes\n"
+    "⏹ /stop – end the current round or exam\n"
+    "📊 /stats – your progress\n"
+    "🗺 /state – change your federal state\n"
+    "🏛 /testcenter – the official BAMF online test, for a final check\n"
+    "🗑 /reset – delete your progress"
 )
 
 
@@ -124,9 +148,8 @@ async def cmd_start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         "<b>Leben in Deutschland – Test trainer</b>\n\n"
         f"Catalogue: {escape(catalog_line(c, state))}\n"
         f"Source: {escape(c.source_url)}\n\n"
-        "Questions are shown in German with an English translation underneath. "
-        "Answers are in the same order as in the BAMF PDF. "
-        "The English is an unofficial translation: the real test is in German only.\n\n"
+        "Answers are in the same order as in the BAMF PDF. The English is an unofficial "
+        "translation: the real test is in German only.\n\n"
         + HELP.format(n=EXAM_GENERAL + EXAM_STATE, g=EXAM_GENERAL, s=EXAM_STATE,
                       m=EXAM_SECONDS // 60)
     )
@@ -156,7 +179,7 @@ async def on_state(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     await q.answer(STATES[code])
     await q.edit_message_text(
         f"State set to <b>{STATES[code]}</b>.\n{escape(catalog_line(cat(ctx), code))}\n\n"
-        "Start with /learn, /random or /exam.",
+        "Start with /learn or /exam.",
         parse_mode=HTML,
     )
 
@@ -173,15 +196,15 @@ async def cmd_stats(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     state = await need_state(update, ctx)
     if not state:
         return
-    qs = pool(ctx, state)
+    qs = cat(ctx).pool(state)
     s = db(ctx).stats(update.effective_user.id, {q.id for q in qs}, PASS_NATURALISATION)
     best = f"{s.best}/{EXAM_GENERAL + EXAM_STATE}" if s.best is not None else "–"
     await update.message.reply_text(
-        f"<b>{STATES[state]}</b> · {len(qs)} questions\n"
-        f"Answered at least once: {s.seen}/{len(qs)}\n"
-        f"Right last time: {s.mastered}\n"
-        f"To review: {s.to_review} (/review)\n\n"
-        f"Mock exams: {s.exams}, passed: {s.exams_passed}, best: {best}",
+        f"📊 <b>{STATES[state]}</b> · {len(qs)} questions\n\n"
+        f"Answered at least once: <b>{s.seen}</b>/{len(qs)}\n"
+        f"✅ Right last time: <b>{s.mastered}</b>\n"
+        f"❌ To review: <b>{s.to_review}</b> (/review)\n\n"
+        f"📝 Mock exams: <b>{s.exams}</b> · passed: <b>{s.exams_passed}</b> · best: <b>{best}</b>",
         parse_mode=HTML,
     )
 
@@ -191,77 +214,7 @@ async def cmd_reset(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text("Your progress was deleted. Your state is kept.")
 
 
-# -- practice -------------------------------------------------------------
-
-async def ask_practice(update: Update, ctx: ContextTypes.DEFAULT_TYPE, mode: str) -> None:
-    user_id = update.effective_user.id
-    chat_id = update.effective_chat.id
-    state = await need_state(update, ctx)
-    if not state:
-        return
-    qs = pool(ctx, state)
-    if mode == "seq":
-        pos = db(ctx).next_seq(user_id) % len(qs)
-        q = qs[pos]
-        header = f"{pos + 1}/{len(qs)}"
-    elif mode == "rev":
-        ids = db(ctx).to_review(user_id, {q.id for q in qs})
-        if not ids:
-            await ctx.bot.send_message(chat_id, "Nothing to review. Well done!")
-            return
-        q = cat(ctx).by_id(ids[0])
-        header = f"review · {len(ids)} left"
-    else:
-        q = random.choice(qs)
-        header = "random"
-    await send_question(ctx, chat_id, q, header, answer_keyboard(f"p:{mode}:{q.id}"))
-
-
-async def cmd_learn(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
-    await ask_practice(update, ctx, "seq")
-
-
-async def cmd_random(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
-    await ask_practice(update, ctx, "rnd")
-
-
-async def cmd_review(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
-    await ask_practice(update, ctx, "rev")
-
-
-async def on_practice_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
-    cq = update.callback_query
-    _, mode, qid, choice_s = cq.data.split(":")
-    choice = int(choice_s)
-    user_id = update.effective_user.id
-    q = cat(ctx).by_id(qid)
-    ok = choice == q.correct
-    db(ctx).record(user_id, qid, ok)
-    if mode == "seq":
-        state = user_state(ctx, user_id)
-        qs = pool(ctx, state) if state else []
-        ids = [x.id for x in qs]
-        if qid in ids:
-            db(ctx).set_next_seq(user_id, ids.index(qid) + 1)
-    await cq.answer("✅ Richtig! Correct!" if ok else "❌ Falsch. Wrong.")
-    verdict = "✅ Richtig – correct" if ok else f"❌ Falsch – the answer is {q.correct + 1}"
-    await cq.edit_message_text(
-        question_text(q, verdict, reveal=q.correct, chosen=choice),
-        parse_mode=HTML,
-        reply_markup=InlineKeyboardMarkup(
-            [[InlineKeyboardButton("Next ▶", callback_data=f"n:{mode}")]]
-        ),
-    )
-
-
-async def on_next(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
-    cq = update.callback_query
-    await cq.answer()
-    await cq.edit_message_reply_markup(None)
-    await ask_practice(update, ctx, cq.data.split(":")[1])
-
-
-# -- mock exam ------------------------------------------------------------
+# -- rounds: learn, review, exam -------------------------------------------
 
 def _job_name(user_id: int) -> str:
     return f"exam-{user_id}"
@@ -274,159 +227,215 @@ def _cancel_jobs(ctx: ContextTypes.DEFAULT_TYPE, user_id: int) -> None:
         job.schedule_removal()
 
 
+async def _can_start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> bool:
+    """A running exam blocks new rounds; a running learn round is simply replaced."""
+    s = current(ctx)
+    if s and s.is_exam and s.active():
+        await update.message.reply_text(
+            f"📝 A mock exam is running ({s.position}/{s.total} answered, "
+            f"{format_time(s.remaining())} left). Use /stop to end it first."
+        )
+        return False
+    if s and s.is_exam and not s.scored:   # timed out while nobody was looking
+        await finish(ctx, update.effective_user.id, update.effective_chat.id, timed_out=True)
+    return True
+
+
+async def cmd_learn(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    state = await need_state(update, ctx)
+    if not state or not await _can_start(update, ctx):
+        return
+    s = new_learn(cat(ctx), state)
+    ctx.user_data["session"] = s
+    await update.message.reply_text(
+        f"📘 <b>New round</b> · {s.total} random questions "
+        f"({EXAM_GENERAL} general + {EXAM_STATE} {STATES[state]})\n"
+        "You see the answer after each question. Tap ⏹ Stop to end the round early.",
+        parse_mode=HTML,
+    )
+    await ask(ctx, update.effective_chat.id, s)
+
+
+async def cmd_review(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    state = await need_state(update, ctx)
+    if not state or not await _can_start(update, ctx):
+        return
+    pool = {q.id for q in cat(ctx).pool(state)}
+    wrong = db(ctx).to_review(update.effective_user.id, pool)
+    if not wrong:
+        await update.message.reply_text("🎉 Nothing to review: no wrong answers. Try /learn.")
+        return
+    s = new_review(wrong, state)
+    ctx.user_data["session"] = s
+    more = f" (the first {s.total} of {len(wrong)})" if len(wrong) > s.total else ""
+    await update.message.reply_text(
+        f"🔁 <b>Review</b> · {s.total} questions you got wrong{more}.",
+        parse_mode=HTML,
+    )
+    await ask(ctx, update.effective_chat.id, s)
+
+
 async def cmd_exam(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     user_id = update.effective_user.id
     state = await need_state(update, ctx)
-    if not state:
+    if not state or not await _can_start(update, ctx):
         return
-    running: Exam | None = ctx.user_data.get("exam")
-    if running and not running.finished and not running.timed_out():
-        await update.message.reply_text(
-            f"A mock exam is running ({running.position}/{running.total} answered, "
-            f"{format_time(running.remaining())} left). Use /stop to end it first."
-        )
-        return
-    if running and not running.scored:
-        await finish_exam(ctx, user_id, update.effective_chat.id, timed_out=True)
-    exam = new_exam(cat(ctx), state)
-    ctx.user_data["exam"] = exam
-    ctx.user_data["exam_state"] = state
+    s = new_exam(cat(ctx), state)
+    ctx.user_data["session"] = s
     _cancel_jobs(ctx, user_id)
     if ctx.job_queue is not None:
-        data = {"user_id": user_id, "chat_id": update.effective_chat.id}
+        data = {"user_id": user_id, "chat_id": update.effective_chat.id, "sid": s.sid}
         ctx.job_queue.run_once(on_exam_warning, EXAM_SECONDS - WARN_AT, data=data,
                                name=_job_name(user_id), user_id=user_id)
         ctx.job_queue.run_once(on_exam_timeout, EXAM_SECONDS, data=data,
                                name=_job_name(user_id), user_id=user_id)
     await update.message.reply_text(
-        f"<b>Mock exam – {STATES[state]}</b>\n"
-        f"{exam.total} questions ({EXAM_GENERAL} general + {EXAM_STATE} {STATES[state]}), "
-        f"{EXAM_SECONDS // 60} minutes. Answers are shown at the end.\n"
+        f"📝 <b>Prüfung – {STATES[state]}</b>\n"
+        f"{s.total} Fragen ({EXAM_GENERAL} allgemein + {EXAM_STATE} {STATES[state]}), "
+        f"{EXAM_SECONDS // 60} Minuten. German only, as in the real test; "
+        "results at the end.\n"
         f"Pass: {PASS_NATURALISATION} correct for the Einbürgerungstest, "
-        f"{PASS_ORIENTATION} for the Leben-in-Deutschland certificate.",
+        f"{PASS_ORIENTATION} for the Leben-in-Deutschland certificate. /stop ends it.",
         parse_mode=HTML,
     )
-    await ask_exam(ctx, update.effective_chat.id, exam)
+    await ask(ctx, update.effective_chat.id, s)
 
 
-async def ask_exam(ctx: ContextTypes.DEFAULT_TYPE, chat_id: int, exam: Exam) -> None:
-    pos = exam.position
-    q = cat(ctx).by_id(exam.question_ids[pos])
-    header = f"Frage {pos + 1}/{exam.total} · ⏱ {format_time(exam.remaining())}"
-    await send_question(ctx, chat_id, q, header, answer_keyboard(f"e:{pos}"))
+async def ask(ctx: ContextTypes.DEFAULT_TYPE, chat_id: int, s: Session) -> None:
+    """Send the current question of a round."""
+    q = cat(ctx).by_id(s.question_ids[s.position])
+    if q.image:
+        with open(DATA_DIR / "images" / q.image, "rb") as f:
+            await ctx.bot.send_photo(chat_id, f, caption=q.image_credit)
+    if s.is_exam:
+        text = exam_question(q, s)
+    else:
+        text = learn_question(q, s, *s.correct_so_far(cat(ctx)))
+    await ctx.bot.send_message(chat_id, text, parse_mode=HTML,
+                               reply_markup=answer_keyboard(q, s, with_stop=not s.is_exam))
 
 
-async def on_exam_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+async def on_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     cq = update.callback_query
-    _, pos_s, choice_s = cq.data.split(":")
+    _, sid, pos_s, choice_s = cq.data.split(":")
     pos, choice = int(pos_s), int(choice_s)
-    exam: Exam | None = ctx.user_data.get("exam")
-    if exam is None or exam.finished:
-        await cq.answer("This exam is over.")
+    user_id, chat_id = update.effective_user.id, update.effective_chat.id
+    s = current(ctx)
+    if s is None or s.sid != sid or s.scored:
+        await cq.answer("This round is over.")
         await cq.edit_message_reply_markup(None)
         return
-    if exam.timed_out():
-        await cq.answer("Time is up.")
-        await finish_exam(ctx, update.effective_user.id, update.effective_chat.id, timed_out=True)
+    if s.timed_out():
+        await cq.answer("⏰ Time is up.")
+        await cq.edit_message_reply_markup(None)
+        await finish(ctx, user_id, chat_id, timed_out=True)
         return
-    if not exam.answer(pos, choice):
+    if not s.answer(pos, choice):
         await cq.answer("Already answered.")
         return
-    await cq.answer()
-    q = cat(ctx).by_id(exam.question_ids[pos])
-    await cq.edit_message_text(
-        question_text(q, f"Frage {pos + 1}/{exam.total} · your answer: {choice + 1}"),
-        parse_mode=HTML,
-    )
-    if exam.finished:
-        await finish_exam(ctx, update.effective_user.id, update.effective_chat.id)
+    q = cat(ctx).by_id(s.question_ids[pos])
+    if s.is_exam:
+        await cq.answer()
+        await cq.edit_message_text(exam_answered(q, s, pos, choice), parse_mode=HTML)
     else:
-        await ask_exam(ctx, update.effective_chat.id, exam)
+        ok = choice == q.correct
+        db(ctx).record(user_id, q.id, ok)
+        await cq.answer("✅ Richtig!" if ok else "❌ Falsch")
+        await cq.edit_message_text(learn_feedback(q, s, pos, choice), parse_mode=HTML)
+    if s.finished:
+        await finish(ctx, user_id, chat_id)
+    else:
+        await ask(ctx, chat_id, s)
+
+
+async def on_stop_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    cq = update.callback_query
+    sid = cq.data.split(":", 1)[1]
+    s = current(ctx)
+    await cq.answer()
+    await cq.edit_message_reply_markup(None)
+    if s is None or s.sid != sid or s.scored:
+        return
+    await finish(ctx, update.effective_user.id, update.effective_chat.id, stopped=True)
 
 
 async def cmd_stop(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
-    exam: Exam | None = ctx.user_data.get("exam")
-    if exam is None or exam.finished:
-        await update.message.reply_text("No mock exam is running.")
+    s = current(ctx)
+    if s is None or s.scored:
+        await update.message.reply_text("Nothing is running. Start with /learn or /exam.")
         return
-    await finish_exam(ctx, update.effective_user.id, update.effective_chat.id, stopped=True)
+    await finish(ctx, update.effective_user.id, update.effective_chat.id,
+                 stopped=not s.timed_out(), timed_out=s.timed_out())
 
 
-async def finish_exam(ctx: ContextTypes.DEFAULT_TYPE, user_id: int, chat_id: int,
-                      timed_out: bool = False, stopped: bool = False) -> None:
-    exam: Exam | None = ctx.user_data.get("exam")
-    if exam is None or exam.scored:
+async def finish(ctx: ContextTypes.DEFAULT_TYPE, user_id: int, chat_id: int,
+                 timed_out: bool = False, stopped: bool = False) -> None:
+    """End the current round and send its summary (once)."""
+    s = current(ctx)
+    if s is None or s.scored:
         return
-    exam.finished = True
-    exam.scored = True
-    _cancel_jobs(ctx, user_id)
+    s.finished = True
+    s.scored = True
     c = cat(ctx)
-    result = score(c, exam)
-    used = min(exam.duration, exam.duration - exam.remaining())
-    state = ctx.user_data.get("exam_state") or user_state(ctx, user_id) or "BE"
-    for pos, qid in enumerate(exam.question_ids):
-        if pos in exam.answers:
-            db(ctx).record(user_id, qid, exam.answers[pos] == c.by_id(qid).correct)
-    if not stopped:
-        db(ctx).record_exam(user_id, state, result.correct, result.total, used)
-
-    reason = " (time is up)" if timed_out else " (stopped)" if stopped else ""
-    verdict = (
-        "✅ Bestanden – passed (Einbürgerungstest)" if result.passed_naturalisation
-        else "🟡 Enough for the Leben-in-Deutschland certificate, not for naturalisation"
-        if result.passed_orientation
-        else "❌ Nicht bestanden – not passed"
-    )
-    lines = [
-        f"<b>Result{reason}: {result.correct}/{result.total}</b>",
-        verdict,
-        f"Answered: {result.answered}/{result.total} · time used: {format_time(used)}",
-    ]
-    if result.wrong_ids:
-        lines += ["", "<b>Wrong or unanswered:</b>"]
-        for qid in result.wrong_ids:
-            q = c.by_id(qid)
-            pos = exam.question_ids.index(qid)
-            yours = exam.answers.get(pos)
-            yours_s = str(yours + 1) if yours is not None else "–"
-            lines.append(
-                f"• {escape(q.label)}: {escape(q.de.question)}\n"
-                f"   your answer: {yours_s} · right: {q.correct + 1}. "
-                f"{escape(q.de.answers[q.correct])}"
-            )
-        lines += ["", "They are now in /review."]
-    text = "\n".join(lines)
-    for chunk in _chunks(text, 4000):
-        await ctx.bot.send_message(chat_id, chunk, parse_mode=HTML)
-
-
-def _chunks(text: str, size: int) -> list[str]:
-    out, cur = [], ""
-    for line in text.split("\n"):
-        if len(cur) + len(line) + 1 > size:
-            out.append(cur)
-            cur = ""
-        cur += line + "\n"
-    if cur:
-        out.append(cur)
-    return out
+    result = score(c, s)
+    used = None
+    if s.is_exam:
+        _cancel_jobs(ctx, user_id)
+        used = min(s.duration, s.duration - s.remaining())
+        # Exam answers count for /review and /stats only once the exam is over.
+        for pos, qid in enumerate(s.question_ids):
+            if pos in s.answers:
+                db(ctx).record(user_id, qid, s.answers[pos] == c.by_id(qid).correct)
+        if not stopped:
+            state = s.state or user_state(ctx, user_id) or "BE"
+            db(ctx).record_exam(user_id, state, result.correct, result.total, used)
+    text = summary(c, s, result, stopped=stopped, timed_out=timed_out, seconds_used=used)
+    await send_chunks(ctx, chat_id, text)
 
 
 async def on_exam_warning(ctx: ContextTypes.DEFAULT_TYPE) -> None:
     data = ctx.job.data
-    exam: Exam | None = ctx.application.user_data[data["user_id"]].get("exam")
-    if exam and not exam.finished:
-        await ctx.bot.send_message(data["chat_id"], "⏱ 10 minutes left.")
+    s: Session | None = ctx.application.user_data[data["user_id"]].get("session")
+    if s and s.sid == data["sid"] and not s.finished:
+        await ctx.bot.send_message(data["chat_id"], "⏱ Noch 10 Minuten. 10 minutes left.")
 
 
 async def on_exam_timeout(ctx: ContextTypes.DEFAULT_TYPE) -> None:
     data = ctx.job.data
-    exam: Exam | None = ctx.application.user_data[data["user_id"]].get("exam")
-    if exam and not exam.finished:
-        await finish_exam(ctx, data["user_id"], data["chat_id"], timed_out=True)
+    s: Session | None = ctx.application.user_data[data["user_id"]].get("session")
+    if s and s.sid == data["sid"] and not s.scored:
+        await finish(ctx, data["user_id"], data["chat_id"], timed_out=True)
+
+
+async def on_old_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Buttons from messages sent by an older version of the bot."""
+    cq = update.callback_query
+    await cq.answer("This button is no longer active. Start again with /learn or /exam.")
+    await cq.edit_message_reply_markup(None)
 
 
 # -- wiring ---------------------------------------------------------------
+
+MENU = [
+    ("learn", "Round of 33 questions, German + English"),
+    ("review", "Practise your wrong answers"),
+    ("exam", "Mock exam: 33 questions, German only, 60 min"),
+    ("stop", "End the current round or exam"),
+    ("stats", "Your progress"),
+    ("state", "Change your federal state"),
+    ("testcenter", "Official BAMF online test"),
+    ("reset", "Delete your progress"),
+    ("help", "What this bot does"),
+]
+
+
+async def set_menu(app: Application) -> None:
+    """Replace the command menu in Telegram (this also drops /random from older versions)."""
+    try:
+        await app.bot.set_my_commands([BotCommand(c, d) for c, d in MENU])
+    except Exception:   # the menu is cosmetic; never fail startup over it
+        log.exception("could not set the command menu")
+
 
 def build_app(token: str, catalog_path: Path | None = None, db_path: str = "lid_bot.sqlite3",
               persistence_path: str = "lid_bot.pickle", default_state: str | None = None
@@ -437,12 +446,13 @@ def build_app(token: str, catalog_path: Path | None = None, db_path: str = "lid_
     app = (
         Application.builder()
         .token(token)
-        # Only user_data (running mock exams) is saved. bot_data holds the catalogue
+        # Only user_data (running rounds) is saved. bot_data holds the catalogue
         # and the database handle and must not be overwritten from the pickle.
         .persistence(PicklePersistence(
             persistence_path,
             store_data=PersistenceInput(bot_data=False, chat_data=False, callback_data=False),
         ))
+        .post_init(set_menu)
         .build()
     )
     app.bot_data["catalog"] = c
@@ -452,7 +462,6 @@ def build_app(token: str, catalog_path: Path | None = None, db_path: str = "lid_
     app.add_handler(CommandHandler(["start", "help"], cmd_start))
     app.add_handler(CommandHandler("state", cmd_state))
     app.add_handler(CommandHandler("learn", cmd_learn))
-    app.add_handler(CommandHandler("random", cmd_random))
     app.add_handler(CommandHandler("review", cmd_review))
     app.add_handler(CommandHandler("exam", cmd_exam))
     app.add_handler(CommandHandler("stop", cmd_stop))
@@ -460,9 +469,9 @@ def build_app(token: str, catalog_path: Path | None = None, db_path: str = "lid_
     app.add_handler(CommandHandler("testcenter", cmd_testcenter))
     app.add_handler(CommandHandler("reset", cmd_reset))
     app.add_handler(CallbackQueryHandler(on_state, pattern=r"^st:"))
-    app.add_handler(CallbackQueryHandler(on_practice_answer, pattern=r"^p:"))
-    app.add_handler(CallbackQueryHandler(on_next, pattern=r"^n:"))
-    app.add_handler(CallbackQueryHandler(on_exam_answer, pattern=r"^e:"))
+    app.add_handler(CallbackQueryHandler(on_answer, pattern=r"^a:"))
+    app.add_handler(CallbackQueryHandler(on_stop_button, pattern=r"^x:"))
+    app.add_handler(CallbackQueryHandler(on_old_button))
     return app
 
 

@@ -7,11 +7,14 @@ A Telegram bot for practising the German **„Leben in Deutschland“** test and
   300 general questions plus 10 for each of the 16 federal states.
 - **You choose your state** (Bundesland) in the bot with `/state`. You always
   practise the 310 questions that apply to you: 300 general + 10 for your state.
-- German and English appear **together on one screen**, with no toggle.
-  Answers are in the same order as in the BAMF PDF.
+- **Learning rounds** of 33 random questions (30 general + 3 for your state)
+  show German and English **together on one screen**, with no toggle. You tap
+  an answer button, see right or wrong at once, and get a summary of your
+  right and wrong answers at the end. Answers are in the same order as in the
+  BAMF PDF.
 - **Timed mock exams** follow the real format: 33 questions (30 general + 3
-  for your state) in 60 minutes. You pass with 17 correct answers for
-  naturalisation, or 15 for the Leben-in-Deutschland certificate.
+  for your state) in 60 minutes, **in German only**. You pass with 17 correct
+  answers for naturalisation, or 15 for the Leben-in-Deutschland certificate.
 - Picture questions (coats of arms, maps, flags, photos) show the picture
   from the PDF.
 
@@ -21,11 +24,10 @@ A Telegram bot for practising the German **„Leben in Deutschland“** test and
 |---|---|
 | `/start` | Shows the catalogue date and question count, and asks for your state |
 | `/state` | Changes your federal state |
-| `/learn` | All 310 questions in catalogue order, picking up where you stopped |
-| `/random` | A random question from your 310 |
-| `/review` | Questions you got wrong the last time you answered them |
-| `/exam` | Timed mock exam: 33 questions, 60 minutes, reminder at 10 minutes left |
-| `/stop` | Ends the running mock exam |
+| `/learn` | A round of 33 random questions, German + English, with the answer after each one and statistics at the end. The ⏹ Stop button under each question ends the round early |
+| `/review` | A round (up to 33) of the questions you got wrong the last time you answered them |
+| `/exam` | Timed mock exam: 33 questions in German only, 60 minutes, reminder at 10 minutes left, results at the end |
+| `/stop` | Ends the current round or mock exam and shows the statistics |
 | `/stats` | Your progress and mock exam results |
 | `/testcenter` | Link to the official BAMF Online-Testcenter (German only) |
 | `/reset` | Deletes your progress but keeps your state |
