@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import time
 from html import escape
 from pathlib import Path
 
@@ -26,6 +27,7 @@ from .render import (
     exam_question,
     learn_feedback,
     learn_question,
+    progress_bar,
     summary,
 )
 from .session import (
@@ -201,9 +203,11 @@ async def cmd_stats(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     best = f"{s.best}/{EXAM_GENERAL + EXAM_STATE}" if s.best is not None else "–"
     await update.message.reply_text(
         f"📊 <b>{STATES[state]}</b> · {len(qs)} questions\n\n"
-        f"Answered at least once: <b>{s.seen}</b>/{len(qs)}\n"
-        f"✅ Right last time: <b>{s.mastered}</b>\n"
-        f"❌ To review: <b>{s.to_review}</b> (/review)\n\n"
+        f"{progress_bar(s.learned, len(qs), empty='⬜')}\n"
+        f"🧠 Learned: <b>{s.learned}</b>  <i>(right 3× in a row, days apart)</i>\n"
+        f"📖 Still learning: <b>{s.learning}</b>\n"
+        f"🆕 Not seen yet: <b>{len(qs) - s.seen}</b>\n"
+        f"🔁 Due now: <b>{s.due}</b> (/review)\n\n"
         f"📝 Mock exams: <b>{s.exams}</b> · passed: <b>{s.exams_passed}</b> · best: <b>{best}</b>",
         parse_mode=HTML,
     )
@@ -245,12 +249,17 @@ async def cmd_learn(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     state = await need_state(update, ctx)
     if not state or not await _can_start(update, ctx):
         return
-    s = new_learn(cat(ctx), state)
+    c = cat(ctx)
+    now = time.time()
+    s = new_learn(c, state, now=now, cards=db(ctx).cards(update.effective_user.id))
     ctx.user_data["session"] = s
+    due = len(db(ctx).due(update.effective_user.id, set(s.question_ids), now))
+    mix = (f"{due} to repeat, {s.total - due} new or random" if due
+           else f"{EXAM_GENERAL} general + {EXAM_STATE} {STATES[state]}")
     await update.message.reply_text(
-        f"📘 <b>New round</b> · {s.total} random questions "
-        f"({EXAM_GENERAL} general + {EXAM_STATE} {STATES[state]})\n"
-        "You see the answer after each question. Tap ⏹ Stop to end the round early.",
+        f"📘 <b>New round</b> · {s.total} questions ({mix})\n"
+        "You see the answer after each question. Questions you get wrong come back "
+        "more often until you know them. Tap ⏹ Stop to end the round early.",
         parse_mode=HTML,
     )
     await ask(ctx, update.effective_chat.id, s)
@@ -263,13 +272,15 @@ async def cmd_review(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     pool = {q.id for q in cat(ctx).pool(state)}
     wrong = db(ctx).to_review(update.effective_user.id, pool)
     if not wrong:
-        await update.message.reply_text("🎉 Nothing to review: no wrong answers. Try /learn.")
+        await update.message.reply_text(
+            "🎉 Nothing to repeat right now: no mistakes and nothing due. Try /learn.")
         return
-    s = new_review(wrong, state)
+    s = new_review(wrong[:33], state)   # weakest first
     ctx.user_data["session"] = s
-    more = f" (the first {s.total} of {len(wrong)})" if len(wrong) > s.total else ""
+    more = f" (the {s.total} weakest of {len(wrong)})" if len(wrong) > s.total else ""
     await update.message.reply_text(
-        f"🔁 <b>Review</b> · {s.total} questions you got wrong{more}.",
+        f"🔁 <b>Review</b> · {s.total} questions that are due: your mistakes and "
+        f"questions to repeat today{more}.",
         parse_mode=HTML,
     )
     await ask(ctx, update.effective_chat.id, s)
@@ -339,9 +350,11 @@ async def on_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         await cq.edit_message_text(exam_answered(q, s, pos, choice), parse_mode=HTML)
     else:
         ok = choice == q.correct
-        db(ctx).record(user_id, q.id, ok)
+        now = time.time()
+        card = db(ctx).record(user_id, q.id, ok, now)
         await cq.answer("✅ Richtig!" if ok else "❌ Falsch")
-        await cq.edit_message_text(learn_feedback(q, s, pos, choice), parse_mode=HTML)
+        await cq.edit_message_text(learn_feedback(q, s, pos, choice, card, now),
+                                   parse_mode=HTML)
     if s.finished:
         await finish(ctx, user_id, chat_id)
     else:

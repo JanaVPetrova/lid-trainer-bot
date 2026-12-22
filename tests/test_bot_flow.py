@@ -5,6 +5,7 @@ answers like Telegram would.
 """
 
 import itertools
+from html import escape
 import json
 import time
 
@@ -157,7 +158,7 @@ async def test_learn_round_is_33_bilingual_questions_with_answer_buttons(bot):
     first = questions(req)[-1]
     q = app.bot_data["catalog"].by_id(s.question_ids[0])
     assert "📘 <b>Learn</b> · 1/33" in first["text"]
-    assert "🇬🇧" in first["text"] and q.en.question in first["text"]   # no toggle
+    assert "🇬🇧" in first["text"] and escape(q.en.question) in first["text"]   # no toggle
     rows = keyboard(first)
     assert len(rows) == 5                                  # 4 answers + Stop
     assert rows[0][0]["text"].startswith("1️⃣ ")
@@ -191,6 +192,25 @@ async def test_full_learn_round_ends_with_statistics(bot):
     assert "✅ Right       <b>25</b>" in text and "❌ Wrong       <b>8</b>" in text
     assert "🟩" in text and "76%" in text and "Bestanden" in text
     assert "<b>8.</b>" in text and "/review" in text
+
+
+async def test_mistakes_come_back_in_the_next_round(bot):
+    app, req, send = bot
+    await send(press("st:BE"))
+    await send(command("/learn"))
+    s = app.user_data[42]["session"]
+    cat = app.bot_data["catalog"]
+    q = cat.by_id(s.question_ids[0])
+    await send(press(f"a:{s.sid}:0:{(q.correct + 1) % 4}"))
+    assert "comes back in your next round" in req.sent("editMessageText")[-1]["text"]
+    q1 = cat.by_id(s.question_ids[1])
+    await send(press(f"a:{s.sid}:1:{q1.correct}"))
+    assert "Next time: tomorrow" in req.sent("editMessageText")[-1]["text"]
+    for _ in range(5):                                     # every new round repeats it
+        await send(command("/learn"))
+        nxt = app.user_data[42]["session"]
+        assert q.id in nxt.question_ids and q1.id not in nxt.question_ids
+    assert "1 to repeat" in req.sent()[-2]["text"]
 
 
 async def test_stop_button_ends_learn_round(bot):
@@ -252,7 +272,7 @@ async def test_review_round_of_wrong_answers(bot):
     app, req, send = bot
     await send(press("st:BE"))
     await send(command("/review"))
-    assert "Nothing to review" in req.sent()[-1]["text"]
+    assert "Nothing to repeat" in req.sent()[-1]["text"]
     await send(command("/learn"))
     await answer_all(app, req, send, right_until=30)       # 3 wrong
     await send(command("/review"))
@@ -262,7 +282,7 @@ async def test_review_round_of_wrong_answers(bot):
     await answer_all(app, req, send, right_until=3)
     assert "🏁 <b>Review finished</b>" in req.sent()[-1]["text"]
     await send(command("/review"))
-    assert "Nothing to review" in req.sent()[-1]["text"]
+    assert "Nothing to repeat" in req.sent()[-1]["text"]
 
 
 async def test_exam_is_german_only_with_answer_buttons(bot):
@@ -276,7 +296,7 @@ async def test_exam_is_german_only_with_answer_buttons(bot):
     assert "📝 <b>Prüfung</b> · Frage 1/33" in first["text"]
     assert "🇬🇧" not in first["text"]
     q = app.bot_data["catalog"].by_id(s.question_ids[0])
-    assert q.en.question not in first["text"]
+    assert escape(q.en.question) not in first["text"]
     rows = keyboard(first)
     assert len(rows) == 4                                  # no Stop button in the exam
     assert [r[0]["text"][4:].rstrip("…") for r in rows] == \

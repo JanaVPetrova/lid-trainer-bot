@@ -12,6 +12,10 @@ A Telegram bot for practising the German **„Leben in Deutschland“** test and
   an answer button, see right or wrong at once, and get a summary of your
   right and wrong answers at the end. Answers are in the same order as in the
   BAMF PDF.
+- **Spaced repetition** (Leitner boxes): a question you get wrong comes back in
+  every round until you answer it right. After that it comes back after 1, 3,
+  7, 14 and 30 days. It counts as learned once you answer it right 3 times in a
+  row, days apart. Up to 70% of a round is repetition; the rest is new questions.
 - **Timed mock exams** follow the real format: 33 questions (30 general + 3
   for your state) in 60 minutes, **in German only**. You pass with 17 correct
   answers for naturalisation, or 15 for the Leben-in-Deutschland certificate.
@@ -25,10 +29,10 @@ A Telegram bot for practising the German **„Leben in Deutschland“** test and
 | `/start` | Shows the catalogue date and question count, and asks for your state |
 | `/state` | Changes your federal state |
 | `/learn` | A round of 33 random questions, German + English, with the answer after each one and statistics at the end. The ⏹ Stop button under each question ends the round early |
-| `/review` | A round (up to 33) of the questions you got wrong the last time you answered them |
+| `/review` | A round of up to 33 due questions, weakest first: your mistakes and the questions to repeat today |
 | `/exam` | Timed mock exam: 33 questions in German only, 60 minutes, reminder at 10 minutes left, results at the end |
 | `/stop` | Ends the current round or mock exam and shows the statistics |
-| `/stats` | Your progress and mock exam results |
+| `/stats` | Learned / still learning / not seen / due, and mock exam results |
 | `/testcenter` | Link to the official BAMF Online-Testcenter (German only) |
 | `/reset` | Deletes your progress but keeps your state |
 

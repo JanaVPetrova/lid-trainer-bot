@@ -107,10 +107,45 @@ def new_exam(cat: Catalog, state: str, rng: random.Random | None = None,
                    duration=EXAM_SECONDS, kind=EXAM, sid=_new_sid(), state=state)
 
 
+REVIEW_SHARE = 0.7   # at most this share of a learn round is repetition; the rest is new
+
+
+def _pick_part(ids: list[str], k: int, cards: dict, now: float, rng: random.Random) -> list[str]:
+    """k questions from ids: due ones first (weakest first), then unseen, then any.
+
+    Due questions fill at most REVIEW_SHARE of the slots while unseen questions remain,
+    so a learner keeps moving through the catalogue and does not only repeat.
+    """
+    due = sorted((q for q in ids if q in cards and cards[q].due <= now),
+                 key=lambda q: (cards[q].box, cards[q].due))
+    unseen = [q for q in ids if q not in cards]
+    rng.shuffle(unseen)
+    later = sorted((q for q in ids if q in cards and cards[q].due > now),
+                   key=lambda q: cards[q].due)   # soonest due first
+
+    n_due = min(len(due), max(1, round(k * REVIEW_SHARE)) if unseen else k)
+    picked = due[:n_due]
+    picked += unseen[: k - len(picked)]
+    for rest in (due[n_due:], later):
+        picked += rest[: k - len(picked)]
+    return picked
+
+
+def pick_learn_round(cat: Catalog, state: str, cards: dict, now: float,
+                     rng: random.Random) -> list[str]:
+    ids = _pick_part([q.id for q in cat.general], EXAM_GENERAL, cards, now, rng)
+    ids += _pick_part([q.id for q in cat.states[state]], EXAM_STATE, cards, now, rng)
+    rng.shuffle(ids)
+    return ids
+
+
 def new_learn(cat: Catalog, state: str, rng: random.Random | None = None,
-              now: float | None = None) -> Session:
-    return Session(question_ids=pick_round(cat, state, rng or random.Random()),
-                   started_at=time.time() if now is None else now,
+              now: float | None = None, cards: dict | None = None) -> Session:
+    """A learn round. With cards (spaced-repetition state), due questions come first."""
+    rng = rng or random.Random()
+    now = time.time() if now is None else now
+    return Session(question_ids=pick_learn_round(cat, state, cards or {}, now, rng),
+                   started_at=now,
                    duration=None, kind=LEARN, sid=_new_sid(), state=state)
 
 

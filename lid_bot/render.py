@@ -74,7 +74,20 @@ def learn_question(q: Question, s: Session, right: int, wrong: int) -> str:
     ])
 
 
-def learn_feedback(q: Question, s: Session, pos: int, chosen: int) -> str:
+def next_review(card, now: float) -> str:
+    """When the question comes back, for the line under the verdict."""
+    if card is None:
+        return ""
+    if card.box == 0:
+        return "🔁 <i>It comes back in your next round until you know it.</i>"
+    days = max(1, round((card.due - now) / 86400))
+    when = "tomorrow" if days == 1 else f"in {days} days"
+    dots = "●" * card.box + "○" * (5 - card.box)
+    return f"🧠 {dots} <i>Next time: {when}</i>"
+
+
+def learn_feedback(q: Question, s: Session, pos: int, chosen: int,
+                   card=None, now: float = 0.0) -> str:
     ok = chosen == q.correct
     marks = ["▫️"] * 4
     marks[q.correct] = "✅"
@@ -88,6 +101,7 @@ def learn_feedback(q: Question, s: Session, pos: int, chosen: int) -> str:
         *_answers(q, english=True, marks=marks, bold=q.correct,
                   strike=None if ok else chosen), "",
         verdict,
+        *([next_review(card, now)] if card is not None else []),
     ])
 
 
@@ -115,11 +129,11 @@ def exam_answered(q: Question, s: Session, pos: int, chosen: int) -> str:
 
 # -- end of a round --------------------------------------------------------
 
-def progress_bar(part: int, whole: int, width: int = 10) -> str:
+def progress_bar(part: int, whole: int, width: int = 10, empty: str = "🟥") -> str:
     if whole <= 0:
         return "⬜" * width
     filled = round(width * part / whole)
-    return "🟩" * filled + "🟥" * (width - filled)
+    return "🟩" * filled + empty * (width - filled)
 
 
 def summary(cat: Catalog, s: Session, r: Result, *, stopped: bool = False,
@@ -174,7 +188,8 @@ def summary(cat: Catalog, s: Session, r: Result, *, stopped: bool = False,
                 "",
             ]
     if r.wrong_count:
-        lines.append("🔁 /review practises your mistakes · 📘 /learn starts a new round")
+        lines.append("Your mistakes come back in your next rounds until you know them.\n"
+                     "🔁 /review practises them now · 📘 /learn starts a new round")
     else:
         lines.append("📘 /learn for a new round · 📝 /exam for a mock exam")
     return "\n".join(lines).strip()

@@ -1,4 +1,5 @@
 import json
+from html import escape
 import random
 
 import pytest
@@ -93,7 +94,7 @@ def test_exam_is_german_only(cat):
     q = cat.by_id(s.question_ids[0])
     text = exam_question(q, s, now=0)
     assert "⏱ 60:00" in text and "Frage 1/33" in text
-    assert "🇬🇧" not in text and q.en.question not in text
+    assert "🇬🇧" not in text and escape(q.en.question) not in text
 
 
 def test_exam_lists_answers_only_when_buttons_cut_them(cat):
@@ -250,11 +251,81 @@ def test_storage(tmp_path):
     db.record_exam(1, "HH", 20, 33, 1200)
     db.record_exam(1, "HH", 12, 33, 3600)
     s = db.stats(1, {"g1", "g2", "g3"}, 17)
-    assert (s.seen, s.mastered, s.to_review) == (3, 1, 2)
+    assert (s.seen, s.learned, s.learning, s.due) == (3, 0, 3, 2)
     assert (s.exams, s.exams_passed, s.best) == (2, 1, 20)
     db.reset(1)
     assert db.stats(1, {"g1"}, 17).seen == 0
     assert db.get_state(1) == "HH"
+
+
+def test_spaced_repetition_schedule(tmp_path):
+    from lid_bot.storage import DAY, LEARNED_BOX
+    db = Storage(tmp_path / "t.sqlite3")
+    t = 1_000_000.0
+    c = db.record(1, "g1", True, now=t)
+    assert (c.box, c.due) == (1, t + DAY)
+    c = db.record(1, "g1", True, now=t + 60)            # not due yet: no change
+    assert (c.box, c.due) == (1, t + DAY)
+    c = db.record(1, "g1", True, now=t + DAY)
+    assert (c.box, c.due) == (2, t + 4 * DAY)
+    c = db.record(1, "g1", True, now=t + 4 * DAY)
+    assert c.box == LEARNED_BOX
+    assert db.stats(1, {"g1"}, 17, now=t + 4 * DAY).learned == 1
+    c = db.record(1, "g1", False, now=t + 5 * DAY)      # a mistake starts it over
+    assert (c.box, c.due) == (0, t + 5 * DAY)
+    assert db.due(1, {"g1"}, now=t + 5 * DAY) == ["g1"]
+    for i in range(10):                                   # the box stops at 5
+        db.record(1, "g2", True, now=t + i * 40 * DAY)
+    assert db.cards(1)["g2"].box == 5
+
+
+def test_due_order_is_weakest_first(tmp_path):
+    db = Storage(tmp_path / "t.sqlite3")
+    t = 1_000_000.0
+    db.record(1, "g1", True, now=t)                       # box 1, due t+1d
+    db.record(1, "g2", False, now=t + 10)                 # box 0
+    db.record(1, "g3", False, now=t + 5)                  # box 0, wrong earlier
+    assert db.due(1, {"g1", "g2", "g3"}, now=t + 20) == ["g3", "g2"]
+    assert db.due(1, {"g1", "g2", "g3"}, now=t + 2 * 86400) == ["g3", "g2", "g1"]
+
+
+def test_old_database_is_migrated(tmp_path):
+    import sqlite3
+    path = tmp_path / "old.sqlite3"
+    con = sqlite3.connect(path)
+    con.executescript("""
+        CREATE TABLE attempts (user_id INTEGER NOT NULL, qid TEXT NOT NULL,
+            right INTEGER NOT NULL DEFAULT 0, wrong INTEGER NOT NULL DEFAULT 0,
+            last_ok INTEGER NOT NULL, PRIMARY KEY (user_id, qid));
+        INSERT INTO attempts VALUES (1, 'g1', 1, 0, 1), (1, 'g2', 0, 2, 0);
+    """)
+    con.commit()
+    con.close()
+    db = Storage(path)
+    cards = db.cards(1)
+    assert (cards["g1"].box, cards["g2"].box) == (1, 0)
+    assert db.due(1, {"g1", "g2"}) == ["g2", "g1"]
+
+
+def test_learn_round_prefers_due_questions(cat):
+    from lid_bot.storage import Card
+    t = 1_000_000.0
+    wrong = {f"g{i}": Card(f"g{i}", 0, t - 1) for i in range(1, 41)}   # 40 mistakes
+    later = {f"g{i}": Card(f"g{i}", 4, t + 9e6) for i in range(41, 51)}
+    cards = {**wrong, **later, "BE-1": Card("BE-1", 0, t - 1)}
+    s = new_learn(cat, "BE", random.Random(0), now=t, cards=cards)
+    general = [q for q in s.question_ids if q.startswith("g")]
+    state = [q for q in s.question_ids if q.startswith("BE-")]
+    assert len(general) == 30 and len(state) == 3 and len(set(s.question_ids)) == 33
+    assert sum(q in wrong for q in general) == 21          # 70% repetition...
+    assert not any(q in later for q in general)            # ...the rest new, not "later"
+    assert "BE-1" in state
+    # Everything seen: the round is filled with due questions, then the soonest due.
+    all_seen = {q.id: Card(q.id, 0 if i < 5 else 2, t - 1 if i < 5 else t + i)
+                for i, q in enumerate(cat.general)}
+    s = new_learn(cat, "BE", random.Random(0), now=t, cards=all_seen)
+    general = set(q for q in s.question_ids if q.startswith("g"))
+    assert {q.id for q in cat.general[:30]} == general
 
 
 def test_questions_json_is_reproducible_shape():
